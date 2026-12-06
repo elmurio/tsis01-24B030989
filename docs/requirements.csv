@@ -8,7 +8,7 @@ FR-06,FR,,Subjects section lists the completed subjects each with an accurate on
 FR-07,FR,,"Activities section shows hobbies, extracurricular activities and achievements",high,1
 FR-08,FR,,Projects section describes the projects; links only to resources safe to publish; unfinished work is labelled unfinished,high,1
 FR-09,FR,,Plans section describes study and career plans,high,1
-FR-10,FR,,Contact section offers an e-mail link and the privacy section contains a short privacy statement,high,1
+FR-10,FR,,Contact section offers an e-mail link and a GitHub profile link and the privacy section contains a short privacy statement,high,1
 FR-11,FR,,Navigation menu links to every section and collapses behind a button data-testid=menu on narrow screens,high,1
 FR-12,FR,,Each language has its own meaningful <title> and meta description,medium,2
 FR-13,FR,,Sections appear with light animations that are disabled when the visitor prefers reduced motion,low,2
@@ -37,11 +37,11 @@ AC-05,AC,US-03,"Given my browser prefers neither Kazakh nor Russian and I have n
 AC-06,AC,US-03,"Given the home page is open, When I read the top of the page, Then I see the name, KBTU, the year of study and the programme without scrolling on a 1280 px screen",high,1
 AC-07,AC,US-04,"Given the site in any language, When I open the Education section, Then KBTU, programme 6B06102 and School-Lyceum No. 131 (Almaty) are shown",high,1
 AC-08,AC,US-04,"Given the Subjects section, When I read it, Then all seven completed subjects are listed each with a short description and no grades are shown",high,1
-AC-09,AC,US-05,"Given the Activities section, When I read it, Then hobbies (sport, dance, guitar, anime, billiards), the dance competitions and the school mathematics olympiad diploma are shown without exaggeration",high,1
-AC-10,AC,US-05,"Given the Projects section, When I read it, Then this website, the Snake and Racer games and the Fedora hosting server are described, the server is marked unfinished, and every link opens over HTTPS",high,1
+AC-09,AC,US-05,"Given the Activities section, When I read it, Then hobbies (gym, bachata, guitar, anime, billiards), the bachata competitions and the school mathematics olympiad diploma are shown without exaggeration",high,1
+AC-10,AC,US-05,"Given the Projects section, When I read it, Then this website, the Snake and Racer games and the Fedora hosting server are described, the server is marked unfinished, the games link to https://github.com/elmurio/pp2, and every link opens over HTTPS",high,1
 AC-11,AC,US-05,"Given the Plans section, When I read it, Then the study and career plans (graduate, start working, move to Germany) are shown",high,1
 AC-12,AC,US-06,"Given a 375 px wide screen, When the page loads, Then there is no horizontal scrolling and text is readable without zooming",high,1
 AC-13,AC,US-06,"Given a 375 px wide screen, When I tap the menu button, Then the navigation and the three language buttons appear, and choosing a section closes the menu and shows that section",high,1
-AC-14,AC,US-07,"Given the Contact section, When I click the e-mail link, Then my mail app opens a new message to m_ahmullaev@kbtu.kz",high,1
+AC-14,AC,US-07,"Given the Contact section, When I click the e-mail link, Then my mail app opens a new message to m_ahmullaev@kbtu.kz and the GitHub link opens https://github.com/elmurio over HTTPS",high,1
 AC-15,AC,US-07,"Given the Privacy section in any language, When I read it, Then it says that no forms, analytics or tracking cookies are used, only the language choice is stored in my browser, and the host may use a technical security cookie and server logs",high,1
 AC-16,AC,US-08,"Given the home page, When I press Tab repeatedly, Then a skip to content link appears first and every link and button receives a visible focus outline in a logical order",high,2

@@ -12,10 +12,10 @@ Status values: **planned** → **drafted** → **reviewed** (checked by me again
 | `intro` | Name, 3rd-year KBTU student, programme, one-sentence introduction | Author | planned | planned | planned |
 | `education` | KBTU; programme 6B06102 "Computer Systems and Software"; School-Lyceum No. 131 named after Bauyrzhan Momyshuly, Almaty | Author | planned | planned | planned |
 | `subjects` | OOP, Sociology, Calculus 1, Calculus 2, Principles of Programming 1 and 2, Databases — one-line description each, no grades | Author; descriptions drafted with Claude and checked by me | planned | planned | planned |
-| `activities` | Sport, dance (local competitions, some wins), guitar, anime, billiards; school mathematics olympiad winner's diploma (mentioned in text only) | Author | planned | planned | planned |
-| `projects` | This website; Python games from PP2 (Snake; Racer — dodge cars, collect coins); personal web-hosting server on Fedora (unfinished, learning project) | Author | planned | planned | planned |
+| `activities` | Sport (gym training), dance — bachata (local competitions, some wins), guitar, anime, billiards; school mathematics olympiad winner's diploma (mentioned in text only) | Author | planned | planned | planned |
+| `projects` | This website; Python games from PP2 (Snake; Racer — dodge cars, collect coins) with link to https://github.com/elmurio/pp2; personal web-hosting server on Fedora (unfinished, learning project) | Author | planned | planned | planned |
 | `plans` | Graduate successfully, start working, move to Germany to live and build a career | Author | planned | planned | planned |
-| `contact` | University e-mail as a `mailto:` link | Author | planned | planned | planned |
+| `contact` | University e-mail as a `mailto:` link; GitHub profile link | Author | planned | planned | planned |
 | `privacy` | Short privacy statement (what is and is not collected) | Author; drafted with Claude | planned | planned | planned |
 
 ### Photographs, icons, certificates and other external items
@@ -45,13 +45,13 @@ Every reused item added later must be recorded in `LICENSES.md` before it is com
 | Previous school (School-Lyceum No. 131 named after Bauyrzhan Momyshuly, Almaty) | Public | Required content. The city is shown only as the school's location. |
 | Completed subjects (names and descriptions) | Public | Required content. |
 | Grades, GPA, transcripts | Omitted | Forbidden by the assignment. |
-| Hobbies (sport, dance, guitar, anime, billiards) | Public | Required content. |
-| Dance competition participation and wins | Public (general wording) | Stated as "took part in local competitions, with some wins" — no names of events, dates, places or other dancers. |
+| Hobbies (gym training, bachata dance, guitar, anime, billiards) | Public | Required content. |
+| Bachata competition participation and wins | Public (general wording) | Stated as "took part in local competitions, with some wins" — no names of events, dates, places or other dancers. |
 | School mathematics olympiad winner's diploma | Public (text only) | The diploma itself (a document) is omitted. |
 | Projects and plans (incl. moving to Germany) | Public | Author confirmed he is comfortable publishing these. |
 | University e-mail m_ahmullaev@kbtu.kz | Public | Only contact channel. |
 | Student ID (24B030989) | Private | Not shown on the site; appears only in the repository name and `submission.json` because the course requires it. |
-| GitHub username (elmurio) | Private on the site | Appears in the repository URL (course requirement); not linked from the site unless I decide otherwise. |
+| GitHub profile (https://github.com/elmurio) and public repo https://github.com/elmurio/pp2 | Public | Linked from the site as professional links (decided during planning, approved by the author). Before release, the public repos are checked for secrets and private data. |
 | Photo of me | Omitted | Author's decision. |
 | Phone number, home address, date of birth, ID documents | Omitted | Forbidden by the assignment / unnecessary. |
 | Family members, friends, classmates, other dancers | Omitted | Information about other people is not published, so no permissions are needed. |
@@ -75,7 +75,7 @@ The site contains no photographs of or information about any other person, so no
 
 ## Contact method
 
-- A single `mailto:m_ahmullaev@kbtu.kz` link in the `contact` section.
+- A `mailto:m_ahmullaev@kbtu.kz` link and a link to the GitHub profile https://github.com/elmurio in the `contact` section.
 - Why: the university address is already semi-public, is not tied to my personal accounts, and can be replaced if it attracts spam. No phone number, messenger or home address is published.
 - No contact form: a form would collect visitors' data and need server-side mail handling, which InfinityFree's free plan restricts.
 - The privacy statement (in kk, ru and en) states: no forms, no analytics or tracking cookies, only the language choice is stored in the browser, and the host (InfinityFree) may set a technical security cookie and keep standard server logs.

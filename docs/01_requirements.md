@@ -36,11 +36,11 @@ Content facts that the site may state (provided by the author, not to be expande
 - Murat Ahmullaev, 3rd-year student at KBTU, programme 6B06102 "Computer Systems and Software" (Вычислительная техника и программное обеспечение).
 - Previous school: School-Lyceum No. 131 named after Bauyrzhan Momyshuly, Almaty.
 - Completed subjects: Object-Oriented Programming, Sociology, Calculus 1, Calculus 2, Principles of Programming 1, Principles of Programming 2, Databases.
-- Hobbies: sport, dance (took part in local competitions, with some wins), guitar, anime, billiards.
+- Hobbies: sport (gym training), dance — bachata (took part in local competitions, with some wins), guitar, anime, billiards.
 - Achievement: winner's diploma of a school mathematics olympiad.
-- Projects: this website; Python games made in PP2 (Snake; Racer, where the player dodges cars and collects coins); a learning personal web-hosting server on Fedora (not finished).
+- Projects: this website; Python games made in PP2 (Snake; Racer, where the player dodges cars and collects coins), public code at https://github.com/elmurio/pp2; a learning personal web-hosting server on Fedora (not finished, no public link).
 - Plans: graduate successfully, start working, move to Germany to live and build a career there.
-- Contact: m_ahmullaev@kbtu.kz.
+- Contact: m_ahmullaev@kbtu.kz; GitHub profile https://github.com/elmurio.
 
 ## Constraints
 
@@ -117,7 +117,7 @@ Only real checkpoints and real feedback are recorded here and in `08_checkpoints
 | FR-07 | The `activities` section shows hobbies, extracurricular activities and achievements. | high | 1 |
 | FR-08 | The `projects` section describes the projects and links only to resources that are safe to publish; unfinished work is labelled as unfinished. | high | 1 |
 | FR-09 | The `plans` section describes study and career plans. | high | 1 |
-| FR-10 | The `contact` section offers an e-mail link, and the `privacy` section contains a short privacy statement. | high | 1 |
+| FR-10 | The `contact` section offers an e-mail link and a GitHub profile link, and the `privacy` section contains a short privacy statement. | high | 1 |
 | FR-11 | A navigation menu links to every section; on narrow screens it collapses behind a button marked `data-testid="menu"`. | high | 1 |
 | FR-12 | Each language has its own meaningful `<title>` and meta description. | medium | 2 |
 | FR-13 | Sections appear with light animations that are disabled when the visitor prefers reduced motion. | low | 2 |
@@ -155,8 +155,8 @@ Only real checkpoints and real feedback are recorded here and in `08_checkpoints
 - **AC-08** Given the Subjects section, When I read it, Then all seven completed subjects are listed, each with a short description, and no grades are shown.
 
 **US-05** (FR-07, FR-08, FR-09) — As a recruiter, I want to see activities, projects and plans, so that I can judge interests and skills.
-- **AC-09** Given the Activities section, When I read it, Then hobbies (sport, dance, guitar, anime, billiards), the dance competitions and the school mathematics olympiad diploma are shown, without exaggeration.
-- **AC-10** Given the Projects section, When I read it, Then this website, the Snake and Racer games and the Fedora hosting server are described, the server is marked as unfinished, and every link opens over HTTPS.
+- **AC-09** Given the Activities section, When I read it, Then hobbies (gym, bachata, guitar, anime, billiards), the bachata competitions and the school mathematics olympiad diploma are shown, without exaggeration.
+- **AC-10** Given the Projects section, When I read it, Then this website, the Snake and Racer games and the Fedora hosting server are described, the server is marked as unfinished, the games link to https://github.com/elmurio/pp2, and every link opens over HTTPS.
 - **AC-11** Given the Plans section, When I read it, Then the study and career plans (graduate, start working, move to Germany) are shown.
 
 **US-06** (FR-11, NFR-01) — As a mobile visitor, I want a layout that fits my phone, so that I can read and navigate without zooming.
@@ -164,7 +164,7 @@ Only real checkpoints and real feedback are recorded here and in `08_checkpoints
 - **AC-13** Given a 375 px wide screen, When I tap the menu button, Then the navigation and the three language buttons appear, and choosing a section closes the menu and shows that section.
 
 **US-07** (FR-10, NFR-04) — As a visitor, I want to contact Murat and know what happens with my data, so that I can reach him safely.
-- **AC-14** Given the Contact section, When I click the e-mail link, Then my mail app opens a new message to m_ahmullaev@kbtu.kz.
+- **AC-14** Given the Contact section, When I click the e-mail link, Then my mail app opens a new message to m_ahmullaev@kbtu.kz, and the GitHub link opens https://github.com/elmurio over HTTPS.
 - **AC-15** Given the Privacy section in any language, When I read it, Then it says that no forms, analytics or tracking cookies are used, only the language choice is stored in my browser, and the host may use a technical security cookie and server logs.
 
 **US-08** (NFR-03) — As a keyboard-only visitor, I want to use the whole site without a mouse, so that I am not excluded.
