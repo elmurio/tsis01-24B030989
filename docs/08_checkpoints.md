@@ -21,7 +21,7 @@ No supervision checkpoints took place for this project. The teacher gave the ass
 ## 04 Quality
 
 - Checkpoint with the teacher: did not take place.
-- Self-check instead: 29 tests in `docs/tests.csv`, DEF-03 found in the screenshot review; review of the Kazakh text by a fluent Kazakh speaker (in progress); agentic review (planned) in `docs/05_ai_review.md`.
+- Self-check instead: 29 tests in `docs/tests.csv`, DEF-03 found in the screenshot review; review of the Kazakh text by two fluent Kazakh speakers; independent agentic review by ChatGPT (`docs/05_ai_review.md`) in `docs/05_ai_review.md`.
 
 ## 05 Launch
 

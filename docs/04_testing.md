@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All test results are in [`tests.csv`](tests.csv) (31 tests, every acceptance criterion AC-01 … AC-16 is covered at least once). Only tests that were really executed are listed. Tests that are still planned are listed at the end of this file and are added to `tests.csv` only after they are run.
+All test results are in [`tests.csv`](tests.csv) (34 tests, every acceptance criterion AC-01 … AC-16 is covered at least once). Only tests that were really executed are listed. Tests that are still planned are listed at the end of this file and are added to `tests.csv` only after they are run.
 
 ## Requirements traceability
 
@@ -22,7 +22,7 @@ All test results are in [`tests.csv`](tests.csv) (31 tests, every acceptance cri
 | AC-14 | FR-10 | T-14 | PASS |
 | AC-15 | FR-10, NFR-04 | T-15 | PASS |
 | AC-16 | NFR-03 | T-16 | PASS |
-| — | NFR-03 accessibility | T-18, T-22, T-23 | PASS |
+| — | NFR-03 accessibility | T-18, T-22, T-23, T-32, T-33 | PASS |
 | — | NFR-05 security | T-19, T-25 | PASS |
 | — | error handling | T-19, T-20, T-21 | PASS |
 | — | NFR-01 responsive layout | T-12, T-24 | FAIL → fixed (DEF-03) → PASS |
@@ -35,7 +35,7 @@ All test results are in [`tests.csv`](tests.csv) (31 tests, every acceptance cri
   python3 -m http.server 8000 --directory src
   python docs/evidence/test_suite.py http://localhost:8000/ docs/evidence/test-run-local
   ```
-- **Run on 2026-12-06 against the local build** (same files as uploaded to `htdocs/`): 24 / 24 PASS. Raw results: [`evidence/test-run-local/results.json`](evidence/test-run-local/results.json); screenshots in the same folder (kk / ru / en at 375 and 1280 px, open mobile menu, page without JavaScript).
+- **Latest run on 2026-12-06 against the local build** (same files as uploaded to `htdocs/`): 26 / 26 PASS (T-32 and T-33 were added after the agentic review, R-06). Raw results: [`evidence/test-run-local/results.json`](evidence/test-run-local/results.json); screenshots in the same folder (kk / ru / en at 375 and 1280 px, open mobile menu, page without JavaScript).
 - **What is covered:** language switching and `html lang`, title and description per language, language memory and first-visit detection (browser locales de-DE, ru-RU, kk-KZ), content of every section in all three languages, identical dictionary keys, no grades, links (HTTPS / `mailto:` only, no PP2 link), no horizontal scroll at 375 px, mobile menu behaviour and size, keyboard order and visible focus, required markers (`data-section`, `data-testid`, charset, viewport, one `h1`, landmarks, `alt`), failed requests / console errors / `http://` requests, page weight (53 KB), header layout at 1024–1920 px, reduced motion, colour contrast.
 - **Graceful failure:** with `localStorage` blocked the language still switches (T-20); with JavaScript disabled the English content and the navigation are readable (T-21); a missing dictionary key falls back to English and is logged with `console.warn` (design, `03_design.md`).
 - **Colour contrast (WCAG 2.1 formula):** lowest pair 6.05:1 (secondary text on cards), all pairs ≥ 4.5:1 (T-23).
@@ -48,6 +48,9 @@ All test results are in [`tests.csv`](tests.csv) (31 tests, every acceptance cri
   ```
 - **Mistake in the test script itself:** the first run of T-13 failed because the script waited only 0.9 s after tapping a menu link, while smooth scrolling over ~4 500 px takes longer. The site was correct (heading 146 px from the top, under the 65 px header). The wait was raised to 1.8 s and the check now asserts "heading is below the header".
 - **Lighthouse (deployed site, mobile, Lighthouse 13.5.0, Chrome DevTools, incognito, run by the author on 2026-12-06):** Performance **99**, Accessibility **100**, Best Practices **100**, SEO **100**; the "uses HTTPS" audit passed. Report: [`evidence/deployed/lighthouse.html`](evidence/deployed/lighthouse.html), screenshot `evidence/deployed/lighthouse.jpg`. Meets NFR-06 (≥ 85) and NFR-03 (≥ 90). Lighthouse and axe-core could not be installed in the AI workspace (no network for package installs), so it was run by the author.
+
+- **Translation check:** `python docs/evidence/check_i18n.py` (T-34, added after review finding R-05) — 84 keys in each language, nothing left untranslated.
+- **Not tested:** a real screen reader (NVDA / VoiceOver) was not available; the ARIA attributes (`aria-expanded`, `aria-controls`, `aria-pressed`, `aria-label`, landmarks) are checked by code and Lighthouse only.
 
 ## Manual user testing
 

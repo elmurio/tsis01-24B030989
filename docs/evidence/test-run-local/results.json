@@ -81,7 +81,7 @@
   "test_id": "T-13",
   "name": "Mobile menu",
   "result": "PASS",
-  "actual": "language buttons visible in menu=True; menu bottom=333/812 px; closed after click=True; 'Plans' heading at 146px, below the header (65px)"
+  "actual": "language buttons visible in menu=True; menu bottom=333/812 px; closed after click=True; 'Plans' heading at 145px, below the header (65px)"
  },
  {
   "test_id": "T-14",
@@ -111,7 +111,7 @@
   "test_id": "T-19",
   "name": "No broken or insecure assets, no errors",
   "result": "PASS",
-  "actual": "failed=[]; console errors=[]; insecure requests=[]; page weight=53.2 KB"
+  "actual": "failed=[]; console errors=[]; insecure requests=[]; page weight=53.4 KB"
  },
  {
   "test_id": "T-20",
@@ -142,5 +142,17 @@
   "name": "Screenshots reviewed; header fits at 1024-1920 px in kk/ru/en",
   "result": "PASS",
   "actual": "screenshots saved in docs/evidence/test-run-local; header problems=[]"
+ },
+ {
+  "test_id": "T-32",
+  "name": "Rendered contrast incl. hover/focus/active",
+  "result": "PASS",
+  "actual": "96 text elements per language checked; lowest normal ratio (en)=6.05; lowest hover/focus/active ratio=6.26; below 4.5=[]"
+ },
+ {
+  "test_id": "T-33",
+  "name": "Keyboard: Enter opens menu, Shift+Tab back, Escape closes",
+  "result": "PASS",
+  "actual": "3rd Tab on=menu; after Enter aria-expanded=true; next Tab=Education; Shift+Tab=menu; after Escape aria-expanded=false, focus=menu"
  }
 ]
