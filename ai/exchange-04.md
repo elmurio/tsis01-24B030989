@@ -44,7 +44,7 @@ src/index.html (?v=2 on CSS/JS links), AGENTS.md (cache-busting convention); com
 The fix (?v=2) was correct, but my normal browser tab still showed the old page because index.html itself was cached. Only the incognito tab showed the new version.
 
 ## Changes made
-I re-uploaded all files and confirmed the cause with an incognito tab (exchange 05).
+I re-uploaded all files and confirmed the cause by opening the site in an incognito tab, where the new menu appeared.
 
 ## Verification sources
 Author opened the deployed site in an incognito tab: the new menu appeared, which confirmed the cached-copy cause.

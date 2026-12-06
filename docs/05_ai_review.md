@@ -8,7 +8,7 @@
 | Implementation | Claude | First version of the site in `src/`, evidence | Wrote the implementation prompt (dark 60/30/10 theme, colours), deployed to InfinityFree | `ai/exchange-02.md`, `docs/evidence/initial-prompt.md` |
 | Refactoring | Claude | Compact two-column mobile menu (DEF-01) | Found the problem in my manual phone test, chose the two-column layout | `ai/exchange-03.md` |
 | Debugging | Claude | Found the cached-file cause and added `?v=N` (DEF-02) | Re-uploaded, confirmed the cause with an incognito tab | `ai/exchange-04.md` |
-| Testing | Claude | Test suite, 24 automated checks, found DEF-03 | Manual tests, Lighthouse, two Kazakh reviewers | `ai/exchange-05.md`, `docs/04_testing.md` |
+| Testing | Claude | Test suite and automated checks (found DEF-03); matched the Kazakh reviewer's corrections to the site text and recommended which to accept | Manual tests, Lighthouse, organised two Kazakh reviewers, decided on each correction (DEF-04) | `ai/exchange-05.md`, `docs/04_testing.md` |
 | Review | **ChatGPT (free plan)** — a different AI that had not seen how the site was built | Independent code review, findings R-01 … R-06 | Asked for the review, decided on every finding, provided the official KBTU course names | `ai/exchange-06.md` |
 
 I used a second AI for the review on purpose: Claude wrote most of the code, so a reviewer without that context is less likely to defend its own decisions.
