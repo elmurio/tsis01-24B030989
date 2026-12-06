@@ -1,0 +1,146 @@
+[
+ {
+  "test_id": "T-01",
+  "name": "RU switch",
+  "result": "PASS",
+  "actual": "html lang=ru; education heading='Образование'; title='Мурат Ахмуллаев — студент КБТУ, Вычислительная техника и ПО'"
+ },
+ {
+  "test_id": "T-02",
+  "name": "RU kept after reload",
+  "result": "PASS",
+  "actual": "html lang after reload=ru"
+ },
+ {
+  "test_id": "T-03",
+  "name": "KK switch from Projects",
+  "result": "PASS",
+  "actual": "html lang=kk; nav='Жобалар'; title='Мурат Ахмуллаев — ҚБТУ студенті, Есептеуіш техника және БҚ'"
+ },
+ {
+  "test_id": "T-04",
+  "name": "KK completeness",
+  "result": "PASS",
+  "actual": "Kazakh letters found=іғқңүұәө; keys en/ru/kk=[84, 84, 84]; missing=0; English-only strings=[]"
+ },
+ {
+  "test_id": "T-05",
+  "name": "First visit de-DE -> EN",
+  "result": "PASS",
+  "actual": "html lang=en"
+ },
+ {
+  "test_id": "T-06",
+  "name": "Intro above the fold",
+  "result": "PASS",
+  "actual": "lead paragraph bottom at 340 px of 800"
+ },
+ {
+  "test_id": "T-07",
+  "name": "education content kk/ru/en",
+  "result": "PASS",
+  "actual": "missing words per language: {'en': [], 'ru': [], 'kk': []}"
+ },
+ {
+  "test_id": "T-09",
+  "name": "activities content kk/ru/en",
+  "result": "PASS",
+  "actual": "missing words per language: {'en': [], 'ru': [], 'kk': []}"
+ },
+ {
+  "test_id": "T-11",
+  "name": "plans content kk/ru/en",
+  "result": "PASS",
+  "actual": "missing words per language: {'en': [], 'ru': [], 'kk': []}"
+ },
+ {
+  "test_id": "T-15",
+  "name": "privacy content kk/ru/en",
+  "result": "PASS",
+  "actual": "missing words per language: {'en': [], 'ru': [], 'kk': []}"
+ },
+ {
+  "test_id": "T-08",
+  "name": "7 subjects, no grades",
+  "result": "PASS",
+  "actual": "subject cards={'en': 7, 'ru': 7, 'kk': 7}; grade words found={'en': False, 'ru': False, 'kk': False}"
+ },
+ {
+  "test_id": "T-10",
+  "name": "Projects content and safe links",
+  "result": "PASS",
+  "actual": "missing words={'en': [], 'ru': [], 'kk': []}; external links=['https://github.com/elmurio/tsis01-24B030989', 'mailto:m_ahmullaev@kbtu.kz', 'https://github.com/elmurio', 'https://github.com/elmurio/tsis01-24B030989']"
+ },
+ {
+  "test_id": "T-12",
+  "name": "375 px no horizontal scroll",
+  "result": "PASS",
+  "actual": "scrollWidth/clientWidth=[375, 375]; body font-size=16px"
+ },
+ {
+  "test_id": "T-13",
+  "name": "Mobile menu",
+  "result": "PASS",
+  "actual": "language buttons visible in menu=True; menu bottom=333/812 px; closed after click=True; 'Plans' heading at 146px, below the header (65px)"
+ },
+ {
+  "test_id": "T-14",
+  "name": "Contact links",
+  "result": "PASS",
+  "actual": "mailto=['mailto:m_ahmullaev@kbtu.kz']; github=['https://github.com/elmurio']"
+ },
+ {
+  "test_id": "T-16",
+  "name": "Keyboard order and focus",
+  "result": "PASS",
+  "actual": "first 14 Tab stops=['Skip to content', 'MA\\n        Murat Ahm', 'Education', 'Subjects', 'Activities', 'Projects', 'Plans', 'Contact', 'Privacy', 'lang-kk', 'lang-ru', 'lang-en', 'See projects', 'Contact me']; focus outline=solid 3px"
+ },
+ {
+  "test_id": "T-17",
+  "name": "First visit ru-RU / kk-KZ",
+  "result": "PASS",
+  "actual": "{'ru-RU': 'ru', 'kk-KZ': 'kk'}"
+ },
+ {
+  "test_id": "T-18",
+  "name": "Required markers and metadata",
+  "result": "PASS",
+  "actual": "{\"charset\": \"UTF-8\", \"viewport\": true, \"title\": \"Мурат Ахмуллаев — ҚБТУ студенті, Есептеуіш техника және БҚ\", \"desc\": \"ҚБТУ-дың 3-курс студенті Мурат Ахмуллаев\", \"sections\": [\"intro\", \"education\", \"subjects\", \"activities\", \"projects\", \"plans\", \"contact\", \"privacy\"], \"testids\": [\"menu\", \"lang-kk\", \"lang-ru\", \"lang-en\"], \"h1\": 1, \"landmarks\": true, \"imgsWithoutAlt\": 0}"
+ },
+ {
+  "test_id": "T-19",
+  "name": "No broken or insecure assets, no errors",
+  "result": "PASS",
+  "actual": "failed=[]; console errors=[]; insecure requests=[]; page weight=53.1 KB"
+ },
+ {
+  "test_id": "T-20",
+  "name": "Storage blocked: switching still works",
+  "result": "PASS",
+  "actual": "html lang=ru; page errors=[]"
+ },
+ {
+  "test_id": "T-21",
+  "name": "JavaScript disabled: content and navigation readable",
+  "result": "PASS",
+  "actual": "h1='Murat Ahmullaev'; navigation links visible=True"
+ },
+ {
+  "test_id": "T-22",
+  "name": "Reduced motion: no hidden sections",
+  "result": "PASS",
+  "actual": "privacy section opacity before scrolling=1"
+ },
+ {
+  "test_id": "T-23",
+  "name": "Colour contrast >= 4.5:1",
+  "result": "PASS",
+  "actual": "{\"text/bg\": 12.68, \"text/card\": 10.04, \"muted/bg\": 7.64, \"muted/card\": 6.05, \"accent/bg\": 7.9, \"accent/card\": 6.26, \"bg/accent button\": 7.9}"
+ },
+ {
+  "test_id": "T-24",
+  "name": "Screenshots reviewed; header fits at 1024-1920 px in kk/ru/en",
+  "result": "PASS",
+  "actual": "screenshots saved in docs/evidence/test-run-local; header problems=[]"
+ }
+]
