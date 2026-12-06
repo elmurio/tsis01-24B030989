@@ -1,0 +1,187 @@
+[
+ {
+  "check": "375px no horizontal scroll",
+  "pass": true,
+  "info": "[375, 375]"
+ },
+ {
+  "check": "375px all data-section present",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "375px default lang en",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "375px switch to ru",
+  "pass": true,
+  "info": "title='Мурат Ахмуллаев — студент КБТУ, Вычислительная техника и ПО', h2='Образование'"
+ },
+ {
+  "check": "375px switch to kk",
+  "pass": true,
+  "info": "title='Мұрат Ахмуллаев — ҚБТУ студенті, Есептеуіш техника және БҚ', h2='Білім'"
+ },
+ {
+  "check": "375px switch to en",
+  "pass": true,
+  "info": "title='Murat Ahmullaev — KBTU student, Computer Systems and Software', h2='Education'"
+ },
+ {
+  "check": "375px menu closes after section click",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "375px projects in view",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "375px ru persists after reload",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "375px every img has alt",
+  "pass": true,
+  "info": "0 images"
+ },
+ {
+  "check": "375px meta charset+viewport+title",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "375px no console errors/warnings",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "768px no horizontal scroll",
+  "pass": true,
+  "info": "[768, 768]"
+ },
+ {
+  "check": "768px all data-section present",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "768px default lang en",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "768px switch to ru",
+  "pass": true,
+  "info": "title='Мурат Ахмуллаев — студент КБТУ, Вычислительная техника и ПО', h2='Образование'"
+ },
+ {
+  "check": "768px switch to kk",
+  "pass": true,
+  "info": "title='Мұрат Ахмуллаев — ҚБТУ студенті, Есептеуіш техника және БҚ', h2='Білім'"
+ },
+ {
+  "check": "768px switch to en",
+  "pass": true,
+  "info": "title='Murat Ahmullaev — KBTU student, Computer Systems and Software', h2='Education'"
+ },
+ {
+  "check": "768px ru persists after reload",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "768px every img has alt",
+  "pass": true,
+  "info": "0 images"
+ },
+ {
+  "check": "768px meta charset+viewport+title",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "768px no console errors/warnings",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "1280px no horizontal scroll",
+  "pass": true,
+  "info": "[1280, 1280]"
+ },
+ {
+  "check": "1280px all data-section present",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "1280px default lang en",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "1280px switch to ru",
+  "pass": true,
+  "info": "title='Мурат Ахмуллаев — студент КБТУ, Вычислительная техника и ПО', h2='Образование'"
+ },
+ {
+  "check": "1280px switch to kk",
+  "pass": true,
+  "info": "title='Мұрат Ахмуллаев — ҚБТУ студенті, Есептеуіш техника және БҚ', h2='Білім'"
+ },
+ {
+  "check": "1280px switch to en",
+  "pass": true,
+  "info": "title='Murat Ahmullaev — KBTU student, Computer Systems and Software', h2='Education'"
+ },
+ {
+  "check": "1280px ru persists after reload",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "1280px every img has alt",
+  "pass": true,
+  "info": "0 images"
+ },
+ {
+  "check": "1280px meta charset+viewport+title",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "1280px no console errors/warnings",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "check": "first visit locale ru-RU -> ru",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "first visit locale kk-KZ -> kk",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "first visit locale de-DE -> en",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "first Tab focuses skip link",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "check": "kk version has Kazakh letters",
+  "pass": true,
+  "info": ""
+ }
+]
