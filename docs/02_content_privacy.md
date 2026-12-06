@@ -4,19 +4,19 @@ Rule for all content: every fact on the site comes from me (the author). The AI 
 
 ## Content inventory (kk, ru, en)
 
-Status values: **planned** → **drafted** → **reviewed** (checked against the facts and for language quality: ru/en by me, kk by a fluent Kazakh-speaking reviewer). The status is updated as work progresses.
+Status values: **planned** → **drafted** → **reviewed** (final state at release v1.0: all blocks reviewed) (checked against the facts and for language quality: ru/en by me, kk by a fluent Kazakh-speaking reviewer). The status is updated as work progresses.
 
 | Block (`data-section`) | Content | Source / owner | kk | ru | en |
 | --- | --- | --- | --- | --- | --- |
-| — (global) | Navigation labels, language buttons, menu button, skip link, footer, `<title>`, meta description | Author; wording drafted with Claude | planned | planned | planned |
-| `intro` | Name, 3rd-year KBTU student, programme, one-sentence introduction | Author | planned | planned | planned |
-| `education` | KBTU; programme 6B06102 "Computer Systems and Software"; School-Lyceum No. 131 named after Bauyrzhan Momyshuly, Almaty | Author | planned | planned | planned |
-| `subjects` | OOP, Sociology, Calculus 1, Calculus 2, Principles of Programming 1 and 2, Databases — one-line description each, no grades | Author; descriptions drafted with Claude and checked by me | planned | planned | planned |
-| `activities` | Sport (gym training), dance — bachata (local competitions, some wins), guitar, anime, billiards; inter-school mathematics olympiad winner's diploma (mentioned in text only) | Author | planned | planned | planned |
-| `projects` | This website; Python games from PP2 (Snake; Racer — dodge cars, collect coins) — no link to the code; personal web-hosting server on Fedora (unfinished, learning project) | Author | planned | planned | planned |
-| `plans` | Graduate successfully, start working, move to Germany to live and build a career | Author | planned | planned | planned |
-| `contact` | University e-mail as a `mailto:` link; GitHub profile link | Author | planned | planned | planned |
-| `privacy` | Short privacy statement (what is and is not collected) | Author; drafted with Claude | planned | planned | planned |
+| — (global) | Navigation labels, language buttons, menu button, skip link, footer, `<title>`, meta description | Author; wording drafted with Claude | reviewed | reviewed | reviewed |
+| `intro` | Name, 3rd-year KBTU student, programme, one-sentence introduction | Author | reviewed | reviewed | reviewed |
+| `education` | KBTU; programme 6B06102 "Computer Systems and Software"; School-Lyceum No. 131 named after Bauyrzhan Momyshuly, Almaty | Author | reviewed | reviewed | reviewed |
+| `subjects` | OOP, Sociology, Calculus 1, Calculus 2, Principles of Programming 1 and 2, Databases — one-line description each, no grades | Author; descriptions drafted with Claude and checked by me | reviewed | reviewed | reviewed |
+| `activities` | Sport (gym training), dance — bachata (local competitions, some wins), guitar, anime, billiards; inter-school mathematics olympiad winner's diploma (mentioned in text only) | Author | reviewed | reviewed | reviewed |
+| `projects` | This website; Python games from PP2 (Snake; Racer — dodge cars, collect coins) — no link to the code; personal web-hosting server on Fedora (unfinished, learning project) | Author | reviewed | reviewed | reviewed |
+| `plans` | Graduate successfully, start working, move to Germany to live and build a career | Author | reviewed | reviewed | reviewed |
+| `contact` | University e-mail as a `mailto:` link; GitHub profile link | Author | reviewed | reviewed | reviewed |
+| `privacy` | Short privacy statement (what is and is not collected) | Author; drafted with Claude | reviewed | reviewed | reviewed |
 
 ### Photographs, icons, certificates and other external items
 

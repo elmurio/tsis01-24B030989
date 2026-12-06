@@ -27,6 +27,7 @@ All test results are in [`tests.csv`](tests.csv) (35 tests, every acceptance cri
 | — | error handling | T-19, T-20, T-21 | PASS |
 | — | NFR-01 responsive layout | T-12, T-24 | FAIL → fixed (DEF-03) → PASS |
 | — | deployed site | T-26 … T-29 | see AC-13 |
+| — | forms | — | not applicable: the site has no forms by design (D-04); contact is a `mailto:` link checked in T-14 |
 
 ## Automated checks
 
