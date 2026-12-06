@@ -31,18 +31,29 @@ src/
   js/i18n/ru.js       Russian dictionary  → window.I18N.ru
   js/i18n/en.js       English dictionary  → window.I18N.en
   js/app.js           language switching, mobile menu, scroll reveal
-  favicon.svg         own simple icon (no third-party assets)
+  favicon.png, apple-touch-icon.png   own simple icon (no third-party assets)
 ```
 
 - `index.html` contains the structure and the English text as the default content, so the page is still readable if JavaScript fails or is disabled.
 - Every translatable element has a `data-i18n="key"` attribute. The three dictionaries have identical keys; `app.js` writes the dictionary values into these elements.
 - Semantic structure: `header` (logo, `nav`, language buttons, menu button) → `main` (one `h1` in `intro`, one `h2` per section) → `footer`. Every section is `<section id="…" data-section="…">`.
-- Visual style (own design, not copied from a template): light warm background, one dark accent colour, the system font stack, numbered section labels (01–08) and cards for subjects, hobbies and projects. Colours are defined once as CSS custom properties and checked for ≥ 4.5:1 contrast (NFR-03).
+- Visual style (own design, not copied from a template): **dark theme with the 60/30/10 colour rule**, the system font stack, small orange section numbers (01–08) above the headings, and cards for subjects, hobbies and projects. Colours are CSS custom properties in `:root` of `style.css`:
+
+  | Role (share) | Variable | Colour | Used for |
+  | --- | --- | --- | --- |
+  | 60% base | `--color-bg` | `#14213D` dark blue | page background |
+  | 30% secondary | `--color-surface` | `#1F3354` | cards and blocks |
+  | 30% secondary | `--color-text` | `#E5E5E5` | main text |
+  | 30% secondary | `--color-muted` | `#A9B4C8` | secondary text |
+  | 10% accent | `--color-accent` | `#FCA311` orange | buttons, links, active language, section numbers only |
+
+  Measured contrast (WCAG 2.1, NFR-03): main text 12.7:1 on the background and 10.0:1 on cards; secondary text 7.6:1 / 6.1:1; accent 7.9:1 / 6.3:1; dark text on orange buttons 7.9:1 — all above the AA minimum of 4.5:1.
+- Change during implementation: the planned light theme was replaced by this dark theme at the author's request in the implementation prompt (see `docs/evidence/initial-prompt.md`).
 
 ## Navigation
 
-- Desktop (≥ 768 px): a sticky header with links to the sections and the KK / RU / EN buttons, always visible, so any section is one click away (NFR-02).
-- Mobile (< 768 px): the header shows the name and a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). The open menu lists the sections and the three language buttons; choosing a section closes the menu and scrolls to it (AC-13). `Esc` also closes it.
+- Desktop (≥ 1024 px): a sticky header with links to the sections and the KK / RU / EN buttons, always visible, so any section is one click away (NFR-02).
+- Tablet and mobile (< 1024 px; the seven links and three language buttons do not fit in one row below that width): the header shows the name and a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). The open menu lists the sections and the three language buttons; choosing a section closes the menu and scrolls to it (AC-13). `Esc` also closes it.
 - A "Skip to content" link is the first focusable element (AC-16). Links are real anchors (`#education`, …), so navigation also works without JavaScript.
 - The active language button has `aria-pressed="true"`.
 
