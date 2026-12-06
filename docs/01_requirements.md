@@ -56,7 +56,7 @@ Content facts that the site may state (provided by the author, not to be expande
 | ID | Risk | Likelihood / impact | Mitigation |
 | --- | --- | --- | --- |
 | RK-01 | Deadline is the same day; not all tasks are finished. | High / high | Work by priority: the site and the required docs first, then the PDF, presentation and polish. Commit after each step. |
-| RK-02 | Kazakh translation by AI is inaccurate or unnatural. | Medium / high | I review every Kazakh string myself and fix the wording; untranslated text counts as a failed requirement. |
+| RK-02 | Kazakh translation by AI is inaccurate or unnatural. | Medium / high | I do not speak Kazakh, so the Kazakh text (drafted with Claude) is reviewed by acquaintances who are fluent in Kazakh; their corrections are applied and recorded in `04_testing.md`. Untranslated text counts as a failed requirement. |
 | RK-03 | AI adds made-up facts or exaggerates achievements. | Medium / high | Only facts in the Scope list are allowed; every generated text is checked against it (see `02_content_privacy.md`). |
 | RK-04 | InfinityFree's anti-bot check, file limits or slow propagation interfere with the deployed site or the automated checks. | Medium / medium | Deploy early, test the public HTTPS URL, record hosting limitations in `06_deployment.md` and `submission.json`. |
 | RK-05 | A secret (FTP password, token) is committed by mistake. | Low / high | `.gitignore` for local credential files, no credentials in any doc, `git log -p` check before tagging. |

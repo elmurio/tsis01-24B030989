@@ -44,6 +44,6 @@ A change is done only when:
 
 1. The relevant acceptance criteria in `docs/requirements.csv` (`AC-01` … `AC-16`) pass, and the result is recorded in `docs/tests.csv`.
 2. The automated-check markers above are present on every main page.
-3. All three languages are complete and consistent, and the author has reviewed the wording.
+3. All three languages are complete and consistent; the author has reviewed the ru and en wording, and a fluent Kazakh speaker has reviewed the kk wording.
 4. The site works on the deployed HTTPS URL (https://murat-ahmullaev.ifree.page) on desktop and at 375 px.
 5. No item marked private or omitted in `docs/02_content_privacy.md` appears in `src/` or in the commit.

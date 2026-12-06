@@ -1,10 +1,10 @@
 # Content, privacy and ethics
 
-Rule for all content: every fact on the site comes from me (the author). The AI assistant (Claude) may draft wording and translations, but it may not add facts, numbers, dates, awards or skills that are not in the list in `01_requirements.md` → *Scope*. I review every text in all three languages before it is committed.
+Rule for all content: every fact on the site comes from me (the author). The AI assistant (Claude) may draft wording and translations, but it may not add facts, numbers, dates, awards or skills that are not in the list in `01_requirements.md` → *Scope*. I review the Russian and English texts myself. I do not speak Kazakh, so the Kazakh text is reviewed by acquaintances who are fluent in Kazakh, and their corrections are applied before release.
 
 ## Content inventory (kk, ru, en)
 
-Status values: **planned** → **drafted** → **reviewed** (checked by me against the facts and for language quality). The status is updated as work progresses.
+Status values: **planned** → **drafted** → **reviewed** (checked against the facts and for language quality: ru/en by me, kk by a fluent Kazakh-speaking reviewer). The status is updated as work progresses.
 
 | Block (`data-section`) | Content | Source / owner | kk | ru | en |
 | --- | --- | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ The site contains no photographs of or information about any other person, so no
 | Oversharing | The site or repo reveals more than needed (photo, phone, address, grades, student ID on the page, server IPs, exact competition details). | Medium / high | Use the classification table above as the whitelist; nothing outside the "Public" rows is published. Student ID only where the course requires it. | Manual review of every page in three languages; `grep` the repo for phone-like numbers, `http://`, "password", IP addresses before tagging `v1.0`. |
 | Copyright | Copied text, images, icons, fonts or code from other sites; using KBTU or school logos. | Low / medium | No external images or logos; system fonts; own text; any reused component listed in `LICENSES.md` with its license. | `LICENSES.md` reviewed before release. |
 | False claims | AI inflates achievements ("multiple championships", "expert in…"), invents skills, technologies, dates or links, or presents the unfinished Fedora server as finished. | Medium / high | AI may only rephrase facts from the *Scope* list; achievements use the exact wording given by me; unfinished work is labelled. | Every sentence is checked against the fact list in all three languages (AC-09, AC-10). |
-| Bias in generated text | AI produces boastful or generic "marketing" tone, clichés, gendered or cultural stereotypes, or a lower-quality Kazakh version than Russian/English. | Medium / medium | Ask for a neutral, factual tone; compare the three versions side by side so that none says more or less than the others; fix unnatural Kazakh wording myself. | Side-by-side review of kk / ru / en (AC-04). |
+| Bias in generated text | AI produces boastful or generic "marketing" tone, clichés, gendered or cultural stereotypes, or a lower-quality Kazakh version than Russian/English. | Medium / medium | Ask for a neutral, factual tone; compare the three versions side by side so that none says more or less than the others; have the Kazakh version checked and corrected by fluent Kazakh-speaking reviewers. | Side-by-side review of kk / ru / en (AC-04). |
 | Account security | Someone takes over the GitHub, InfinityFree or e-mail account and changes the site, or credentials leak through the public repo. | Low / high | Strong unique passwords, 2FA on GitHub and e-mail; FTP/hosting credentials never stored in the repo (`.gitignore` for local files); no test logins because there is no authentication. | `git log -p` checked for secrets before tagging; GitHub secret-scanning alerts watched. |
 | Visitor privacy | Visitors are tracked without knowing. | Low / medium | No forms, analytics, trackers or third-party scripts; only the language choice is saved in `localStorage`; the privacy statement says so and also mentions that the hosting provider (InfinityFree) may set a technical security cookie and keep server logs. | AC-15. |
 
