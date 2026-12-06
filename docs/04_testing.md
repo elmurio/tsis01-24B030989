@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All test results are in [`tests.csv`](tests.csv) (34 tests, every acceptance criterion AC-01 … AC-16 is covered at least once). Only tests that were really executed are listed. Tests that are still planned are listed at the end of this file and are added to `tests.csv` only after they are run.
+All test results are in [`tests.csv`](tests.csv) (35 tests, every acceptance criterion AC-01 … AC-16 is covered at least once). Only tests that were really executed are listed. Tests that are still planned are listed at the end of this file and are added to `tests.csv` only after they are run.
 
 ## Requirements traceability
 
@@ -72,7 +72,7 @@ All test results are in [`tests.csv`](tests.csv) (34 tests, every acceptance cri
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
-- **HTTPS:** the site is served at `https://murat-ahmullaev.ifree.page`; every link on the site is relative, `https://` or `mailto:`; no `http://` requests (T-19, T-25). Whether plain `http://` redirects to HTTPS on InfinityFree is checked on the deployed site (planned).
+- **HTTPS:** the site is served at `https://murat-ahmullaev.ifree.page`; every link on the site is relative, `https://` or `mailto:`; no `http://` requests (T-19, T-25). Opening plain `http://murat-ahmullaev.ifree.page` redirects to `https://` (T-35).
 - **Input validation:** the site has no forms and accepts no user input. The only "input" is the language code: `app.js` accepts only `kk`, `ru`, `en` (a stored value outside this list is ignored and the default is used), and dictionary text is inserted with `textContent`, never as HTML, so a changed dictionary or stored value cannot inject markup.
 - **Secrets:** no passwords, tokens, FTP or hosting credentials in the repository or its history (T-25). Hosting is uploaded manually through the InfinityFree File Manager; credentials are never written into files. Finding F-01 (`02_content_privacy.md`) led to removing the link to the PP2 repository.
 - **Authentication:** none — there is no private area, so there are no test logins (`has_auth: false`).
@@ -80,8 +80,7 @@ All test results are in [`tests.csv`](tests.csv) (34 tests, every acceptance cri
 - **Third parties:** no external scripts, fonts, CDNs or analytics; the only external requests are the visitor's own clicks on GitHub links.
 - **Backup:** the full source is in the public GitHub repository (every change is a commit); the release is tagged `v1.0`. The deployed files can be restored by uploading `src/` from any commit.
 
-## Planned (not executed yet)
+## Not done before the release (remaining limitations)
 
 - Running `test_suite.py` against the deployed HTTPS URL (from the author's computer; the AI workspace cannot reach the host).
 - Browser compatibility on the deployed site: Firefox, Edge, and Chrome (Android) / Safari (iOS) if available.
-- `http://` → `https://` redirect check on the deployed site.

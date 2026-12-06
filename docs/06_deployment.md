@@ -46,6 +46,7 @@ Screenshots of the local build in all three languages at 375 and 1280 px: [`evid
 | All three languages, navigation, contact links | Manual by me on desktop and phone (T-26) | PASS |
 | Mobile menu on a phone | Manual by me (T-27 → DEF-01, T-28 → DEF-02, T-29) | FAIL → fixed → PASS |
 | Kazakh text on the live site | Rakhat Zaure, fluent Kazakh speaker (T-30) | 4 remarks → DEF-04 (3 accepted, 1 rejected) |
+| HTTP → HTTPS | Opened `http://murat-ahmullaev.ifree.page` in a browser (T-35) | PASS — the browser was redirected to `https://` |
 | Final upload | Incognito tab after the last upload: KK course names ("Есептеу 1") and the new privacy sentence are shown | PASS |
 | Lighthouse (mobile, Chrome DevTools, incognito, Lighthouse 13.5.0) | Run by me on the deployed URL | Performance 99, Accessibility 100, Best Practices 100, SEO 100 |
 | Automated test suite on the deployed URL | `test_suite.py` | Not run on the live site — the AI workspace has no network access to the host; the same files were tested locally (26 / 26 PASS) |
