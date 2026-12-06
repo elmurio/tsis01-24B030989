@@ -44,7 +44,7 @@ All test results are in [`tests.csv`](tests.csv) (35 tests, every acceptance cri
   grep -rn "http://" src/                                   # 0 results
   grep -rniE "password|passwd|token|secret|api[_-]?key" src/ # 0 results
   git log -p | grep -iE "^\+.*(passw|token|secret|api[_-]?key)"  # only policy text in docs
-  git grep -n "elmurio/pp2"                                  # 0 results
+  git grep -n "elmurio/pp2"                                  # no links: only this command and test descriptions mention the name
   ```
 - **Mistake in the test script itself:** the first run of T-13 failed because the script waited only 0.9 s after tapping a menu link, while smooth scrolling over ~4 500 px takes longer. The site was correct (heading 146 px from the top, under the 65 px header). The wait was raised to 1.8 s and the check now asserts "heading is below the header".
 - **Lighthouse (deployed site, mobile, Lighthouse 13.5.0, Chrome DevTools, incognito, run by the author on 2026-12-06):** Performance **99**, Accessibility **100**, Best Practices **100**, SEO **100**; the "uses HTTPS" audit passed. Report: [`evidence/deployed/lighthouse.html`](evidence/deployed/lighthouse.html), screenshot `evidence/deployed/lighthouse.jpg`. Meets NFR-06 (≥ 85) and NFR-03 (≥ 90). Lighthouse and axe-core could not be installed in the AI workspace (no network for package installs), so it was run by the author.
