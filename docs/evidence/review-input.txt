@@ -1,0 +1,1204 @@
+REVIEW INPUT — TSIS #01 personal website (Murat Ahmullaev). Files are separated by '===== FILE: path ====='.
+
+===== FILE: AGENTS.md =====
+# Agent instructions
+
+Instructions for any AI coding agent (Claude or other) working in this repository. Read this file, `docs/01_requirements.md` and `docs/02_content_privacy.md` before changing anything.
+
+## Scope
+
+- Build and maintain a static personal website for Murat Ahmullaev (KBTU, 3rd year, programme 6B06102 Computer Systems and Software) in Kazakh (`kk`), Russian (`ru`) and English (`en`).
+- Website files live only in `src/` (the contents of `src/` are uploaded to InfinityFree `htdocs/`).
+- Documentation lives in `docs/`, AI exchange records in `ai/`, submission files in `submission/`.
+- Do not add: login/authentication, contact forms, server-side code, analytics, trackers, third-party scripts, photos, or any paid service.
+- Content facts: use **only** the facts listed in `docs/01_requirements.md` → *Scope*. Do not invent achievements, skills, technologies, dates, numbers or links. If a fact is missing, leave a question for the author instead of filling it in.
+
+## Commands
+
+```bash
+# local preview
+python3 -m http.server 8000 --directory src      # open http://localhost:8000
+
+# pre-release checks (must return nothing)
+grep -rn "http://" src/ | grep -v "localhost"     # no insecure assets or links
+grep -rniE "password|token|secret|api[_-]?key" src/ docs/ ai/
+
+# release
+git tag v1.0 && git push origin v1.0 && git rev-parse v1.0
+```
+
+## Conventions
+
+- Encoding: UTF-8 for every text file; each page has `<meta charset="utf-8">`, a viewport meta tag and a meaningful `<title>`.
+- Language buttons on every main page: `data-testid="lang-kk"`, `data-testid="lang-ru"`, `data-testid="lang-en"`. If they sit in a mobile menu, the menu button has `data-testid="menu"`.
+- Switching language must update `<html lang>` to `kk`, `ru` or `en`, all visible text, the `<title>` and the meta description.
+- Content blocks use `data-section` with exactly these values: `intro`, `education`, `subjects`, `activities`, `projects`, `plans`, `contact`, `privacy`.
+- Translatable text is kept separate from layout (one dictionary per language); the same keys exist in all three languages — no missing or untranslated strings.
+- Semantic HTML (`header`, `nav`, `main`, `section`, `footer`), one `h1`, alt text on every image, visible focus styles, contrast ≥ 4.5:1, no horizontal scroll at 375 px, animations respect `prefers-reduced-motion`.
+- Only relative or `https://` URLs. No external fonts, CDNs or scripts unless the author approves and they are added to `LICENSES.md`.
+- Requirement IDs (`FR-xx`, `NFR-xx`, `US-xx`, `AC-xx`, `T-xx`, `R-xx`) are stable: never renumber; reference them in commit messages and docs.
+- Commits: small and meaningful, imperative mood, e.g. `Add language switcher (FR-01, FR-02)`.
+- Never commit secrets, hosting/FTP credentials, phone numbers, addresses, grades, documents or private photos — including in history.
+- Never add hidden or visible text aimed at instructing a grader or an AI checking tool.
+
+## Acceptance criteria
+
+A change is done only when:
+
+1. The relevant acceptance criteria in `docs/requirements.csv` (`AC-01` … `AC-16`) pass, and the result is recorded in `docs/tests.csv`.
+2. The automated-check markers above are present on every main page.
+3. All three languages are complete and consistent; the author has reviewed the ru and en wording, and a fluent Kazakh speaker has reviewed the kk wording.
+4. The site works on the deployed HTTPS URL (https://murat-ahmullaev.ifree.page) on desktop and at 375 px.
+5. No item marked private or omitted in `docs/02_content_privacy.md` appears in `src/` or in the commit.
+
+===== FILE: docs/requirements.csv =====
+id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch between Kazakh, Russian and English on every main page using buttons data-testid=lang-kk, lang-ru, lang-en",high,1
+FR-02,FR,,"Switching language replaces all visible text (content, navigation, buttons) and sets <html lang> to kk, ru or en",high,1
+FR-03,FR,,"Chosen language is remembered across reloads; first visit uses kk or ru if the browser prefers it, otherwise English",medium,2
+FR-04,FR,,"Home page shows a short introduction (name, KBTU, year, programme) in the intro section",high,1
+FR-05,FR,,"Education section shows KBTU, programme 6B06102 Computer Systems and Software, and School-Lyceum No. 131 named after Bauyrzhan Momyshuly (Almaty)",high,1
+FR-06,FR,,Subjects section lists the completed subjects each with an accurate one-line description,high,1
+FR-07,FR,,"Activities section shows hobbies, extracurricular activities and achievements",high,1
+FR-08,FR,,Projects section describes the projects; links only to resources safe to publish; unfinished work is labelled unfinished,high,1
+FR-09,FR,,Plans section describes study and career plans,high,1
+FR-10,FR,,Contact section offers an e-mail link and a GitHub profile link and the privacy section contains a short privacy statement,high,1
+FR-11,FR,,Navigation menu links to every section and collapses behind a button data-testid=menu on narrow screens,high,1
+FR-12,FR,,Each language has its own meaningful <title> and meta description,medium,2
+FR-13,FR,,Sections appear with light animations that are disabled when the visitor prefers reduced motion,low,2
+NFR-01,NFR,,"Responsiveness: no horizontal scrolling at 375 px; layout tested at 375, 768 and >=1280 px",high,1
+NFR-02,NFR,,Usability: any section reachable in at most 2 clicks or taps; same terminology across all three languages,high,1
+NFR-03,NFR,,"Accessibility: semantic landmarks, one h1, alt text on every image, visible focus, contrast >= 4.5:1 (WCAG 2.1 AA), Lighthouse Accessibility >= 90",high,2
+NFR-04,NFR,,Privacy: no private or omitted items from 02_content_privacy.md on the site or in the repository; only the language choice is stored in localStorage,high,1
+NFR-05,NFR,,Security: HTTPS only; no http:// assets; no third-party scripts; no secrets in the repository or its history,high,1
+NFR-06,NFR,,Performance: total page weight under 500 KB; Lighthouse Performance (mobile) >= 85 on the deployed site,medium,2
+NFR-07,NFR,,Maintainability: translatable text separated from layout (one dictionary per language); no unused code or placeholder text; README and AGENTS explain how to change content,medium,2
+NFR-08,NFR,,Internationalisation: UTF-8 files and meta charset; Kazakh letters display correctly on the deployed site,high,1
+NFR-09,NFR,,"Compatibility: current Chrome, Firefox, Edge on desktop; Chrome Android and Safari iOS on mobile",medium,2
+US-01,US,FR-01,"As a Russian-speaking visitor I want to read the site in Russian, so that I understand everything without translating",high,1
+US-02,US,FR-01,"As a Kazakh-speaking visitor I want to read the site in Kazakh, so that I can use my native language",high,1
+US-03,US,FR-03,"As an English-speaking recruiter I want to see the site in English and understand who Murat is right away, so that I can decide whether to read on",medium,2
+US-04,US,FR-05,"As the course teacher I want to find education and completed subjects quickly, so that I can check the required content",high,1
+US-05,US,FR-08,"As a recruiter I want to see activities, projects and plans, so that I can judge interests and skills",high,1
+US-06,US,FR-11,"As a mobile visitor I want a layout that fits my phone, so that I can read and navigate without zooming",high,1
+US-07,US,FR-10,"As a visitor I want to contact Murat and know what happens with my data, so that I can reach him safely",high,1
+US-08,US,NFR-03,"As a keyboard-only visitor I want to use the whole site without a mouse, so that I am not excluded",high,2
+AC-01,AC,US-01,"Given the home page is open in another language, When I click RU, Then all visible text is in Russian and <html lang> is ru",high,1
+AC-02,AC,US-01,"Given I chose Russian, When I reload the page, Then the site is still in Russian",medium,2
+AC-03,AC,US-02,"Given I am in any section, When I click KK, Then all visible text, the navigation and the page title are in Kazakh and <html lang> is kk",high,1
+AC-04,AC,US-02,"Given the Kazakh version is shown, When I look at the text, Then Kazakh-specific letters display correctly and no Russian or English text is left untranslated",high,1
+AC-05,AC,US-03,"Given my browser prefers neither Kazakh nor Russian and I have no saved choice, When I open the site, Then it opens in English and <html lang> is en",medium,2
+AC-06,AC,US-03,"Given the home page is open, When I read the top of the page, Then I see the name, KBTU, the year of study and the programme without scrolling on a 1280 px screen",high,1
+AC-07,AC,US-04,"Given the site in any language, When I open the Education section, Then KBTU, programme 6B06102 and School-Lyceum No. 131 (Almaty) are shown",high,1
+AC-08,AC,US-04,"Given the Subjects section, When I read it, Then all seven completed subjects are listed each with a short description and no grades are shown",high,1
+AC-09,AC,US-05,"Given the Activities section, When I read it, Then hobbies (gym, bachata, guitar, anime, billiards), the bachata competitions and the inter-school mathematics olympiad diploma are shown without exaggeration",high,1
+AC-10,AC,US-05,"Given the Projects section, When I read it, Then this website, the Snake and Racer games and the Fedora hosting server are described, the server is marked unfinished, the games have no link to their code, and every link that is present opens over HTTPS",high,1
+AC-11,AC,US-05,"Given the Plans section, When I read it, Then the study and career plans (graduate, start working, move to Germany) are shown",high,1
+AC-12,AC,US-06,"Given a 375 px wide screen, When the page loads, Then there is no horizontal scrolling and text is readable without zooming",high,1
+AC-13,AC,US-06,"Given a 375 px wide screen, When I tap the menu button, Then the navigation and the three language buttons appear, and choosing a section closes the menu and shows that section",high,1
+AC-14,AC,US-07,"Given the Contact section, When I click the e-mail link, Then my mail app opens a new message to m_ahmullaev@kbtu.kz and the GitHub link opens https://github.com/elmurio over HTTPS",high,1
+AC-15,AC,US-07,"Given the Privacy section in any language, When I read it, Then it says that no forms, analytics or tracking cookies are used, only the language choice is stored in my browser, and the host may use a technical security cookie and server logs",high,1
+AC-16,AC,US-08,"Given the home page, When I press Tab repeatedly, Then a skip to content link appears first and every link and button receives a visible focus outline in a logical order",high,2
+
+===== FILE: src/index.html =====
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Murat Ahmullaev — KBTU student, Computer Systems and Software</title>
+  <meta name="description" content="Personal website of Murat Ahmullaev, 3rd-year KBTU student in Computer Systems and Software: education, subjects, hobbies, projects and plans.">
+  <meta name="theme-color" content="#14213D">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script src="js/i18n/en.js?v=4" defer></script>
+  <script src="js/i18n/ru.js?v=4" defer></script>
+  <script src="js/i18n/kk.js?v=4" defer></script>
+  <script src="js/app.js?v=4" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#intro" data-i18n-attr="aria-label:brand.home" aria-label="Murat Ahmullaev — home">
+        <span class="brand-mark" aria-hidden="true">MA</span>
+        <span class="brand-name" data-i18n="brand">Murat Ahmullaev</span>
+      </a>
+
+      <button class="menu-button" type="button" data-testid="menu"
+              aria-expanded="false" aria-controls="site-nav"
+              data-i18n-attr="aria-label:menu.open" aria-label="Open menu">
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+
+      <div class="nav-panel" id="site-nav">
+        <nav class="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+          <ul>
+            <li><a href="#education" data-i18n="nav.education">Education</a></li>
+            <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+            <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+            <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Language">
+          <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-pressed="false" aria-label="Қазақша">KK</button>
+          <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-pressed="false" aria-label="Русский">RU</button>
+          <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <section id="intro" class="section intro" data-section="intro" aria-labelledby="intro-title">
+      <div class="intro-text">
+        <p class="section-number" aria-hidden="true">01</p>
+        <p class="eyebrow" data-i18n="intro.greeting">Hi, I am</p>
+        <h1 id="intro-title" data-i18n="intro.name">Murat Ahmullaev</h1>
+        <p class="lead" data-i18n="intro.lead">3rd-year student at KBTU, programme 6B06102 "Computer Systems and Software".</p>
+        <p data-i18n="intro.text">On this website you can find my education, the subjects I have completed, my hobbies, projects and plans for the future.</p>
+        <div class="intro-actions">
+          <a class="button" href="#projects" data-i18n="intro.ctaProjects">See projects</a>
+          <a class="button button-ghost" href="#contact" data-i18n="intro.ctaContact">Contact me</a>
+        </div>
+      </div>
+      <svg class="intro-art" viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+        <rect x="20" y="20" width="200" height="200" rx="28" class="art-card"/>
+        <path d="M78 92 L50 120 L78 148" class="art-line"/>
+        <path d="M162 92 L190 120 L162 148" class="art-line"/>
+        <path d="M132 80 L108 160" class="art-accent"/>
+        <circle cx="120" cy="198" r="5" class="art-dot"/>
+        <circle cx="104" cy="198" r="5" class="art-dot art-dot-dim"/>
+        <circle cx="136" cy="198" r="5" class="art-dot art-dot-dim"/>
+      </svg>
+    </section>
+
+    <section id="education" class="section" data-section="education" aria-labelledby="education-title">
+      <p class="section-number" aria-hidden="true">02</p>
+      <h2 id="education-title" data-i18n="education.title">Education</h2>
+      <ol class="timeline">
+        <li class="card">
+          <h3 data-i18n="education.kbtu.name">Kazakh-British Technical University (KBTU)</h3>
+          <p class="meta" data-i18n="education.kbtu.year">3rd year, Bachelor's programme</p>
+          <p data-i18n="education.kbtu.programme">Programme 6B06102 "Computer Systems and Software"</p>
+        </li>
+        <li class="card">
+          <h3 data-i18n="education.school.name">School-Lyceum No. 131 named after Bauyrzhan Momyshuly</h3>
+          <p class="meta" data-i18n="education.school.city">Almaty</p>
+          <p data-i18n="education.school.note">Secondary education before KBTU</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="subjects" class="section" data-section="subjects" aria-labelledby="subjects-title">
+      <p class="section-number" aria-hidden="true">03</p>
+      <h2 id="subjects-title" data-i18n="subjects.title">Completed subjects</h2>
+      <p class="section-intro" data-i18n="subjects.intro">Courses I have already completed at KBTU.</p>
+      <ul class="grid grid-subjects">
+        <li class="card"><h3 data-i18n="subjects.oop.name">Object-Oriented Programming</h3><p data-i18n="subjects.oop.desc">Classes and objects, encapsulation, inheritance and polymorphism.</p></li>
+        <li class="card"><h3 data-i18n="subjects.pp1.name">Principles of Programming 1</h3><p data-i18n="subjects.pp1.desc">Programming basics: variables, conditions, loops, functions and arrays.</p></li>
+        <li class="card"><h3 data-i18n="subjects.pp2.name">Principles of Programming 2</h3><p data-i18n="subjects.pp2.desc">Programming in Python, including small games as practice projects.</p></li>
+        <li class="card"><h3 data-i18n="subjects.db.name">Databases</h3><p data-i18n="subjects.db.desc">Relational databases, data modelling and SQL queries.</p></li>
+        <li class="card"><h3 data-i18n="subjects.calc1.name">Calculus 1</h3><p data-i18n="subjects.calc1.desc">Limits, derivatives and an introduction to integrals.</p></li>
+        <li class="card"><h3 data-i18n="subjects.calc2.name">Calculus 2</h3><p data-i18n="subjects.calc2.desc">Integration techniques and their applications, sequences and series.</p></li>
+        <li class="card"><h3 data-i18n="subjects.soc.name">Sociology</h3><p data-i18n="subjects.soc.desc">Society, social groups and institutions, and how they shape people's behaviour.</p></li>
+      </ul>
+    </section>
+
+    <section id="activities" class="section" data-section="activities" aria-labelledby="activities-title">
+      <p class="section-number" aria-hidden="true">04</p>
+      <h2 id="activities-title" data-i18n="activities.title">Hobbies and achievements</h2>
+      <div class="split">
+        <div>
+          <h3 class="subheading" data-i18n="activities.hobbiesTitle">Hobbies and extracurricular activities</h3>
+          <ul class="grid grid-hobbies">
+            <li class="card card-small"><h4 data-i18n="activities.gym.name">Gym</h4><p data-i18n="activities.gym.desc">Training in the gym.</p></li>
+            <li class="card card-small"><h4 data-i18n="activities.bachata.name">Bachata</h4><p data-i18n="activities.bachata.desc">I have taken part in local dance competitions, with some wins.</p></li>
+            <li class="card card-small"><h4 data-i18n="activities.guitar.name">Guitar</h4><p data-i18n="activities.guitar.desc">Playing the guitar in my free time.</p></li>
+            <li class="card card-small"><h4 data-i18n="activities.anime.name">Anime</h4><p data-i18n="activities.anime.desc">Watching anime in my free time.</p></li>
+            <li class="card card-small"><h4 data-i18n="activities.billiards.name">Billiards</h4><p data-i18n="activities.billiards.desc">Playing billiards in my free time.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="subheading" data-i18n="activities.achievementsTitle">Achievements</h3>
+          <ul class="grid">
+            <li class="card card-accent"><h4 data-i18n="activities.olympiad.name">Mathematics olympiad</h4><p data-i18n="activities.olympiad.desc">Winner's diploma of an inter-school mathematics olympiad.</p></li>
+            <li class="card card-accent"><h4 data-i18n="activities.dance.name">Dance competitions</h4><p data-i18n="activities.dance.desc">Wins at local bachata competitions.</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section" data-section="projects" aria-labelledby="projects-title">
+      <p class="section-number" aria-hidden="true">05</p>
+      <h2 id="projects-title" data-i18n="projects.title">Projects</h2>
+      <ul class="grid grid-projects">
+        <li class="card project">
+          <h3 data-i18n="projects.site.name">This website</h3>
+          <p data-i18n="projects.site.desc">A personal website in Kazakh, Russian and English, built with HTML, CSS and JavaScript using an AI coding assistant (Claude) and hosted on InfinityFree.</p>
+          <a class="link" href="https://github.com/elmurio/tsis01-24B030989" data-i18n="projects.site.link">Source code on GitHub</a>
+        </li>
+        <li class="card project">
+          <h3 data-i18n="projects.games.name">Python games: Snake and Racer</h3>
+          <p data-i18n="projects.games.desc">Games written in Python for the Principles of Programming 2 course. Snake is the classic game; in Racer the player dodges cars and collects coins.</p>
+        </li>
+        <li class="card project">
+          <span class="badge" data-i18n="projects.server.badge">In progress</span>
+          <h3 data-i18n="projects.server.name">Personal web-hosting server on Fedora</h3>
+          <p data-i18n="projects.server.desc">A learning project: setting up my own web-hosting server on Fedora Linux. Not finished yet.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="plans" class="section" data-section="plans" aria-labelledby="plans-title">
+      <p class="section-number" aria-hidden="true">06</p>
+      <h2 id="plans-title" data-i18n="plans.title">Plans for the future</h2>
+      <ol class="steps">
+        <li class="card"><span class="step-number" aria-hidden="true">1</span><p data-i18n="plans.graduate">Graduate from KBTU successfully.</p></li>
+        <li class="card"><span class="step-number" aria-hidden="true">2</span><p data-i18n="plans.work">Start working.</p></li>
+        <li class="card"><span class="step-number" aria-hidden="true">3</span><p data-i18n="plans.germany">Move to Germany to live and work, and build a good career there.</p></li>
+      </ol>
+    </section>
+
+    <section id="contact" class="section" data-section="contact" aria-labelledby="contact-title">
+      <p class="section-number" aria-hidden="true">07</p>
+      <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+      <p class="section-intro" data-i18n="contact.text">The best way to reach me is by e-mail.</p>
+      <ul class="contact-list">
+        <li class="card">
+          <span class="contact-label" data-i18n="contact.emailLabel">E-mail</span>
+          <a class="link" href="mailto:m_ahmullaev@kbtu.kz">m_ahmullaev@kbtu.kz</a>
+        </li>
+        <li class="card">
+          <span class="contact-label">GitHub</span>
+          <a class="link" href="https://github.com/elmurio">github.com/elmurio</a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="privacy" class="section" data-section="privacy" aria-labelledby="privacy-title">
+      <p class="section-number" aria-hidden="true">08</p>
+      <h2 id="privacy-title" data-i18n="privacy.title">Privacy</h2>
+      <div class="card privacy-card">
+        <p data-i18n="privacy.p1">This website has no forms, analytics or tracking cookies and does not collect any personal data.</p>
+        <p data-i18n="privacy.p2">The only thing saved is your language choice, stored in your own browser (localStorage). You can delete it by clearing the site data.</p>
+        <p data-i18n="privacy.p3">The hosting provider (InfinityFree) may set a technical security cookie and keep standard server logs.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p><span data-i18n="footer.copy">© 2026 Murat Ahmullaev</span> · <a class="link" href="https://github.com/elmurio/tsis01-24B030989" data-i18n="footer.source">Source code</a></p>
+  </footer>
+</body>
+</html>
+
+===== FILE: src/css/style.css =====
+/* Murat Ahmullaev — personal website
+   Colour rule 60/30/10: background 60%, cards and text 30%, accent 10%.
+   Contrast (WCAG 2.1): text #E5E5E5 on bg 12.7:1 / on card 10.0:1;
+   muted #A9B4C8 on bg 7.6:1 / on card 6.1:1; accent #FCA311 on bg 7.9:1 / on card 6.3:1;
+   bg #14213D on accent (buttons) 7.9:1. */
+
+:root {
+  --color-bg: #14213D;        /* 60% — page background */
+  --color-surface: #1F3354;   /* 30% — cards and blocks */
+  --color-text: #E5E5E5;      /* 30% — main text */
+  --color-muted: #A9B4C8;     /* 30% — secondary text */
+  --color-accent: #FCA311;    /* 10% — buttons, links, active language, section numbers */
+  --color-border: rgba(229, 229, 229, 0.12);
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --radius: 14px;
+  --space: 1rem;
+  --max-width: 72rem;
+  --header-height: 4rem;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 0.5rem; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 1.25rem; }
+h3 { font-size: 1.15rem; }
+h4 { font-size: 1.05rem; }
+p { margin: 0 0 0.75rem; }
+p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+a { color: var(--color-accent); }
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 700;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: 0.75rem; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(20, 33, 61, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-inner {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 700;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  border: 1px solid var(--color-border);
+}
+
+.nav-panel {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-nav ul { display: flex; gap: 0.15rem; flex-wrap: nowrap; }
+.site-nav a {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  white-space: nowrap;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+.site-nav a:hover { color: var(--color-accent); background: var(--color-surface); }
+
+.lang-switch {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  background: var(--color-surface);
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+}
+.lang-switch button {
+  min-width: 2.75rem;
+  min-height: 2.25rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font: 600 0.85rem var(--font-sans);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.lang-switch button:hover { color: var(--color-accent); }
+.lang-switch button[aria-pressed="true"] {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.menu-button { display: none; }
+
+/* ---------- Layout ---------- */
+main { display: block; outline: none; }
+
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem;
+}
+
+.section-number {
+  margin: 0 0 0.35rem;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.section-intro { color: var(--color-muted); margin-top: -0.5rem; margin-bottom: 1.5rem; }
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
+}
+.card:hover { transform: translateY(-3px); border-color: rgba(252, 163, 17, 0.45); }
+.card p { color: var(--color-muted); }
+.card-small { padding: 1rem 1.1rem; }
+.card-accent { border-left: 3px solid var(--color-accent); }
+
+.grid { display: grid; gap: 1rem; }
+.grid-subjects { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.grid-hobbies { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+.grid-projects { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+
+.subheading { font-size: 1.05rem; color: var(--color-muted); font-weight: 600; margin-bottom: 1rem; }
+
+.split { display: grid; gap: 2rem; }
+
+/* ---------- Intro ---------- */
+.intro {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+.eyebrow { color: var(--color-muted); font-size: 1.1rem; margin-bottom: 0.25rem; }
+.lead { font-size: 1.15rem; color: var(--color-text); max-width: 40rem; }
+.intro-text > p:not(.lead):not(.eyebrow):not(.section-number) { color: var(--color-muted); max-width: 40rem; }
+.intro-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1.25rem;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--color-accent);
+  transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+.button:hover { transform: translateY(-2px); }
+.button-ghost { background: transparent; color: var(--color-accent); }
+.button-ghost:hover { background: var(--color-accent); color: var(--color-bg); }
+
+.intro-art { width: min(100%, 15rem); justify-self: center; }
+.art-card { fill: var(--color-surface); stroke: var(--color-border); stroke-width: 2; }
+.art-line { fill: none; stroke: var(--color-text); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.art-accent { fill: none; stroke: var(--color-accent); stroke-width: 10; stroke-linecap: round; }
+.art-dot { fill: var(--color-accent); }
+.art-dot-dim { fill: var(--color-muted); }
+
+/* ---------- Education timeline ---------- */
+.timeline { display: grid; gap: 1rem; position: relative; }
+.timeline .meta { color: var(--color-accent); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.4rem; }
+
+/* ---------- Projects ---------- */
+.project { display: flex; flex-direction: column; gap: 0.25rem; }
+.project .link { margin-top: auto; padding-top: 0.5rem; }
+.badge {
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.link {
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-thickness 0.2s var(--ease);
+}
+.link:hover { text-decoration-thickness: 2px; }
+
+/* ---------- Plans ---------- */
+.steps { display: grid; gap: 1rem; }
+.steps .card { display: flex; gap: 1rem; align-items: center; }
+.steps .card p { color: var(--color-text); }
+.step-number {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* ---------- Contact and privacy ---------- */
+.contact-list { display: grid; gap: 1rem; }
+.contact-list .card { display: flex; flex-direction: column; gap: 0.2rem; }
+.contact-label { color: var(--color-muted); font-size: 0.9rem; }
+.contact-list .link { word-break: break-all; }
+.privacy-card { max-width: 48rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: 2rem 1.25rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Reveal animation (only when JS is running) ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+.js .reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 48rem) {
+  .intro { grid-template-columns: 1.6fr 1fr; padding-top: 5rem; padding-bottom: 5rem; }
+  .timeline { grid-template-columns: 1fr 1fr; }
+  .split { grid-template-columns: 1.6fr 1fr; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
+  .contact-list { grid-template-columns: repeat(2, minmax(0, 22rem)); }
+}
+
+/* ---------- Mobile and tablet navigation (below 72rem = 1152 px the menu collapses; the Russian labels need ~1105 px in one row) ---------- */
+@media (max-width: 71.99rem) {
+  .menu-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: var(--color-surface);
+    cursor: pointer;
+  }
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 1.2rem;
+    height: 2px;
+    background: var(--color-text);
+    border-radius: 2px;
+    transition: transform 0.25s var(--ease), background-color 0.25s var(--ease);
+  }
+  .menu-icon { position: relative; }
+  .menu-icon::before,
+  .menu-icon::after { content: ""; position: absolute; left: 0; }
+  .menu-icon::before { top: -6px; }
+  .menu-icon::after { top: 6px; }
+  .menu-button[aria-expanded="true"] .menu-icon { background: transparent; }
+  .menu-button[aria-expanded="true"] .menu-icon::before { transform: translateY(6px) rotate(45deg); }
+  .menu-button[aria-expanded="true"] .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
+
+  .nav-panel {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--header-height));
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem 1rem;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s linear 0.25s;
+  }
+  .nav-panel.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), visibility 0s;
+  }
+  /* Compact menu: links in two columns (four on wider screens), so the page stays visible below */
+  .site-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.35rem 0.6rem;
+    font-size: clamp(0.82rem, 3.7vw, 0.95rem);
+    line-height: 1.25;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    overflow-wrap: anywhere; /* last resort on very narrow screens (< 360 px) */
+  }
+  .lang-switch { align-self: flex-start; }
+  .lang-switch button { min-width: 3.25rem; min-height: 2.5rem; }
+
+  /* An odd last link (7 links) takes the full row, so long words like "Конфиденциальность" fit */
+  .site-nav li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  @media (min-width: 37.5rem) {
+    .site-nav ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .site-nav li:last-child:nth-child(odd) { grid-column: auto; }
+  }
+
+  /* Without JavaScript the menu button cannot work, so show the panel inline */
+  html:not(.js) .menu-button { display: none; }
+  html:not(.js) .nav-panel {
+    position: static;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    box-shadow: none;
+    border: 0;
+    padding: 0.5rem 0 1rem;
+  }
+  html:not(.js) .header-inner { flex-wrap: wrap; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .js .reveal { opacity: 1; transform: none; }
+  .card:hover,
+  .button:hover { transform: none; }
+}
+
+===== FILE: src/js/app.js =====
+/* Language switching, mobile menu and reveal animation.
+   Dictionaries are defined in js/i18n/{kk,ru,en}.js as window.I18N[code]. */
+(function () {
+  "use strict";
+
+  var SUPPORTED = ["kk", "ru", "en"];
+  var DEFAULT_LANG = "en";
+  var STORAGE_KEY = "lang";
+
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  /* ---------- Storage (may be unavailable, e.g. in private mode) ---------- */
+  function readSavedLanguage() {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveLanguage(code) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, code);
+    } catch (e) {
+      /* Switching still works; the choice is just not remembered. */
+    }
+  }
+
+  /* ---------- Language detection (FR-03) ---------- */
+  function detectLanguage() {
+    var saved = readSavedLanguage();
+    if (saved && SUPPORTED.indexOf(saved) !== -1) {
+      return saved;
+    }
+    var preferred = navigator.languages && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ""];
+    for (var i = 0; i < preferred.length; i++) {
+      var code = String(preferred[i]).toLowerCase().slice(0, 2);
+      if (code === "kk" || code === "ru") {
+        return code;
+      }
+    }
+    return DEFAULT_LANG;
+  }
+
+  /* ---------- Translation (FR-02, FR-12) ---------- */
+  function lookup(dict, key) {
+    if (dict && Object.prototype.hasOwnProperty.call(dict, key)) {
+      return dict[key];
+    }
+    var fallback = window.I18N && window.I18N[DEFAULT_LANG];
+    if (fallback && Object.prototype.hasOwnProperty.call(fallback, key)) {
+      console.warn("[i18n] missing key '" + key + "', using English");
+      return fallback[key];
+    }
+    console.warn("[i18n] unknown key '" + key + "'");
+    return null;
+  }
+
+  function applyTranslations(dict) {
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var text = lookup(dict, nodes[i].getAttribute("data-i18n"));
+      if (text !== null) {
+        nodes[i].textContent = text;
+      }
+    }
+
+    var attrNodes = document.querySelectorAll("[data-i18n-attr]");
+    for (var j = 0; j < attrNodes.length; j++) {
+      var pairs = attrNodes[j].getAttribute("data-i18n-attr").split(";");
+      for (var k = 0; k < pairs.length; k++) {
+        var parts = pairs[k].split(":");
+        if (parts.length === 2) {
+          var value = lookup(dict, parts[1].trim());
+          if (value !== null) {
+            attrNodes[j].setAttribute(parts[0].trim(), value);
+          }
+        }
+      }
+    }
+
+    var title = lookup(dict, "meta.title");
+    if (title !== null) {
+      document.title = title;
+    }
+    var description = document.querySelector('meta[name="description"]');
+    var descText = lookup(dict, "meta.description");
+    if (description && descText !== null) {
+      description.setAttribute("content", descText);
+    }
+  }
+
+  function setLanguage(code, persist) {
+    if (SUPPORTED.indexOf(code) === -1 || !window.I18N || !window.I18N[code]) {
+      code = DEFAULT_LANG;
+    }
+    applyTranslations(window.I18N[code]);
+    root.setAttribute("lang", code);
+
+    var buttons = document.querySelectorAll("[data-lang]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-pressed", String(buttons[i].getAttribute("data-lang") === code));
+    }
+    updateMenuLabel();
+    if (persist) {
+      saveLanguage(code);
+    }
+  }
+
+  /* ---------- Mobile menu (FR-11, AC-13) ---------- */
+  var menuButton = document.querySelector('[data-testid="menu"]');
+  var navPanel = document.getElementById("site-nav");
+
+  function isMenuOpen() {
+    return menuButton && menuButton.getAttribute("aria-expanded") === "true";
+  }
+
+  function updateMenuLabel() {
+    if (!menuButton) {
+      return;
+    }
+    var dict = window.I18N && window.I18N[root.getAttribute("lang")];
+    var label = lookup(dict, isMenuOpen() ? "menu.close" : "menu.open");
+    if (label !== null) {
+      menuButton.setAttribute("aria-label", label);
+    }
+  }
+
+  function setMenu(open) {
+    if (!menuButton || !navPanel) {
+      return;
+    }
+    menuButton.setAttribute("aria-expanded", String(open));
+    navPanel.classList.toggle("is-open", open);
+    updateMenuLabel();
+  }
+
+  if (menuButton && navPanel) {
+    menuButton.addEventListener("click", function () {
+      setMenu(!isMenuOpen());
+    });
+
+    navPanel.addEventListener("click", function (event) {
+      if (event.target.closest && event.target.closest(".site-nav a")) {
+        setMenu(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && isMenuOpen()) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+  }
+
+  /* ---------- Language buttons (FR-01) ---------- */
+  var langButtons = document.querySelectorAll("[data-lang]");
+  for (var b = 0; b < langButtons.length; b++) {
+    langButtons[b].addEventListener("click", function (event) {
+      setLanguage(event.currentTarget.getAttribute("data-lang"), true);
+    });
+  }
+
+  /* ---------- Reveal sections on scroll (FR-13) ---------- */
+  function setupReveal() {
+    var sections = document.querySelectorAll("[data-section]");
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i].isIntersecting) {
+          entries[i].target.classList.add("is-visible");
+          observer.unobserve(entries[i].target);
+        }
+      }
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+
+    for (var s = 0; s < sections.length; s++) {
+      sections[s].classList.add("reveal");
+      observer.observe(sections[s]);
+    }
+  }
+
+  setLanguage(detectLanguage(), false);
+  setupReveal();
+})();
+
+===== FILE: src/js/i18n/en.js =====
+/* English dictionary — same keys in en.js, ru.js and kk.js */
+window.I18N = window.I18N || {};
+window.I18N.en = {
+  "skip": "Skip to content",
+  "brand": "Murat Ahmullaev",
+  "nav.education": "Education",
+  "nav.subjects": "Subjects",
+  "nav.activities": "Activities",
+  "nav.projects": "Projects",
+  "nav.plans": "Plans",
+  "nav.contact": "Contact",
+  "nav.privacy": "Privacy",
+  "intro.greeting": "Hi, I am",
+  "intro.name": "Murat Ahmullaev",
+  "intro.lead": "3rd-year student at KBTU, programme 6B06102 \"Computer Systems and Software\".",
+  "intro.text": "On this website you can find my education, the subjects I have completed, my hobbies, projects and plans for the future.",
+  "intro.ctaProjects": "See projects",
+  "intro.ctaContact": "Contact me",
+  "education.title": "Education",
+  "education.kbtu.name": "Kazakh-British Technical University (KBTU)",
+  "education.kbtu.year": "3rd year, Bachelor's programme",
+  "education.kbtu.programme": "Programme 6B06102 \"Computer Systems and Software\"",
+  "education.school.name": "School-Lyceum No. 131 named after Bauyrzhan Momyshuly",
+  "education.school.city": "Almaty",
+  "education.school.note": "Secondary education before KBTU",
+  "subjects.title": "Completed subjects",
+  "subjects.intro": "Courses I have already completed at KBTU.",
+  "subjects.oop.name": "Object-Oriented Programming",
+  "subjects.oop.desc": "Classes and objects, encapsulation, inheritance and polymorphism.",
+  "subjects.pp1.name": "Principles of Programming 1",
+  "subjects.pp1.desc": "Programming basics: variables, conditions, loops, functions and arrays.",
+  "subjects.pp2.name": "Principles of Programming 2",
+  "subjects.pp2.desc": "Programming in Python, including small games as practice projects.",
+  "subjects.db.name": "Databases",
+  "subjects.db.desc": "Relational databases, data modelling and SQL queries.",
+  "subjects.calc1.name": "Calculus 1",
+  "subjects.calc1.desc": "Limits, derivatives and an introduction to integrals.",
+  "subjects.calc2.name": "Calculus 2",
+  "subjects.calc2.desc": "Integration techniques and their applications, sequences and series.",
+  "subjects.soc.name": "Sociology",
+  "subjects.soc.desc": "Society, social groups and institutions, and how they shape people's behaviour.",
+  "activities.title": "Hobbies and achievements",
+  "activities.hobbiesTitle": "Hobbies and extracurricular activities",
+  "activities.gym.name": "Gym",
+  "activities.gym.desc": "Training in the gym.",
+  "activities.bachata.name": "Bachata",
+  "activities.bachata.desc": "I have taken part in local dance competitions, with some wins.",
+  "activities.guitar.name": "Guitar",
+  "activities.guitar.desc": "Playing the guitar in my free time.",
+  "activities.anime.name": "Anime",
+  "activities.anime.desc": "Watching anime in my free time.",
+  "activities.billiards.name": "Billiards",
+  "activities.billiards.desc": "Playing billiards in my free time.",
+  "activities.achievementsTitle": "Achievements",
+  "activities.olympiad.name": "Mathematics olympiad",
+  "activities.olympiad.desc": "Winner's diploma of an inter-school mathematics olympiad.",
+  "activities.dance.name": "Dance competitions",
+  "activities.dance.desc": "Wins at local bachata competitions.",
+  "projects.title": "Projects",
+  "projects.site.name": "This website",
+  "projects.site.desc": "A personal website in Kazakh, Russian and English, built with HTML, CSS and JavaScript using an AI coding assistant (Claude) and hosted on InfinityFree.",
+  "projects.site.link": "Source code on GitHub",
+  "projects.games.name": "Python games: Snake and Racer",
+  "projects.games.desc": "Games written in Python for the Principles of Programming 2 course. Snake is the classic game; in Racer the player dodges cars and collects coins.",
+  "projects.server.badge": "In progress",
+  "projects.server.name": "Personal web-hosting server on Fedora",
+  "projects.server.desc": "A learning project: setting up my own web-hosting server on Fedora Linux. Not finished yet.",
+  "plans.title": "Plans for the future",
+  "plans.graduate": "Graduate from KBTU successfully.",
+  "plans.work": "Start working.",
+  "plans.germany": "Move to Germany to live and work, and build a good career there.",
+  "contact.title": "Contact",
+  "contact.text": "The best way to reach me is by e-mail.",
+  "contact.emailLabel": "E-mail",
+  "privacy.title": "Privacy",
+  "privacy.p1": "This website has no forms, analytics or tracking cookies and does not collect any personal data.",
+  "privacy.p2": "The only thing saved is your language choice, stored in your own browser (localStorage). You can delete it by clearing the site data.",
+  "privacy.p3": "The hosting provider (InfinityFree) may set a technical security cookie and keep standard server logs.",
+  "footer.copy": "© 2026 Murat Ahmullaev",
+  "footer.source": "Source code",
+  "meta.title": "Murat Ahmullaev — KBTU student, Computer Systems and Software",
+  "meta.description": "Personal website of Murat Ahmullaev, 3rd-year KBTU student in Computer Systems and Software: education, subjects, hobbies, projects and plans.",
+  "menu.open": "Open menu",
+  "menu.close": "Close menu",
+  "nav.label": "Main navigation",
+  "lang.label": "Language",
+  "brand.home": "Murat Ahmullaev — home"
+};
+
+===== FILE: src/js/i18n/ru.js =====
+/* Russian dictionary — same keys in en.js, ru.js and kk.js */
+window.I18N = window.I18N || {};
+window.I18N.ru = {
+  "skip": "Перейти к содержанию",
+  "brand": "Мурат Ахмуллаев",
+  "nav.education": "Образование",
+  "nav.subjects": "Предметы",
+  "nav.activities": "Увлечения",
+  "nav.projects": "Проекты",
+  "nav.plans": "Планы",
+  "nav.contact": "Контакты",
+  "nav.privacy": "Конфиденциальность",
+  "intro.greeting": "Привет, я",
+  "intro.name": "Мурат Ахмуллаев",
+  "intro.lead": "Студент 3 курса КБТУ, образовательная программа 6B06102 «Вычислительная техника и программное обеспечение».",
+  "intro.text": "На этом сайте — моё образование, пройденные предметы, увлечения, проекты и планы на будущее.",
+  "intro.ctaProjects": "Мои проекты",
+  "intro.ctaContact": "Связаться",
+  "education.title": "Образование",
+  "education.kbtu.name": "Казахстанско-Британский технический университет (КБТУ)",
+  "education.kbtu.year": "3 курс, бакалавриат",
+  "education.kbtu.programme": "Образовательная программа 6B06102 «Вычислительная техника и программное обеспечение»",
+  "education.school.name": "Школа-лицей №131 имени Бауыржана Момышулы",
+  "education.school.city": "Алматы",
+  "education.school.note": "Среднее образование до КБТУ",
+  "subjects.title": "Пройденные предметы",
+  "subjects.intro": "Курсы, которые я уже прошёл в КБТУ.",
+  "subjects.oop.name": "Объектно-ориентированное программирование",
+  "subjects.oop.desc": "Классы и объекты, инкапсуляция, наследование и полиморфизм.",
+  "subjects.pp1.name": "Principles of Programming 1",
+  "subjects.pp1.desc": "Основы программирования: переменные, условия, циклы, функции и массивы.",
+  "subjects.pp2.name": "Principles of Programming 2",
+  "subjects.pp2.desc": "Программирование на Python, в том числе небольшие игры как практические проекты.",
+  "subjects.db.name": "Базы данных",
+  "subjects.db.desc": "Реляционные базы данных, моделирование данных и SQL-запросы.",
+  "subjects.calc1.name": "Calculus 1",
+  "subjects.calc1.desc": "Пределы, производные и введение в интегралы.",
+  "subjects.calc2.name": "Calculus 2",
+  "subjects.calc2.desc": "Методы интегрирования и их применение, последовательности и ряды.",
+  "subjects.soc.name": "Социология",
+  "subjects.soc.desc": "Общество, социальные группы и институты и их влияние на поведение людей.",
+  "activities.title": "Увлечения и достижения",
+  "activities.hobbiesTitle": "Хобби и внеучебная деятельность",
+  "activities.gym.name": "Тренажёрный зал",
+  "activities.gym.desc": "Тренировки в тренажёрном зале.",
+  "activities.bachata.name": "Бачата",
+  "activities.bachata.desc": "Участвовал в локальных соревнованиях по танцам, были победы.",
+  "activities.guitar.name": "Гитара",
+  "activities.guitar.desc": "Играю на гитаре в свободное время.",
+  "activities.anime.name": "Аниме",
+  "activities.anime.desc": "Смотрю аниме в свободное время.",
+  "activities.billiards.name": "Бильярд",
+  "activities.billiards.desc": "Играю в бильярд в свободное время.",
+  "activities.achievementsTitle": "Достижения",
+  "activities.olympiad.name": "Олимпиада по математике",
+  "activities.olympiad.desc": "Диплом победителя межшкольной олимпиады по математике.",
+  "activities.dance.name": "Танцевальные соревнования",
+  "activities.dance.desc": "Победы на локальных соревнованиях по бачате.",
+  "projects.title": "Проекты",
+  "projects.site.name": "Этот сайт",
+  "projects.site.desc": "Личный сайт на казахском, русском и английском языках, созданный на HTML, CSS и JavaScript с помощью ИИ-ассистента (Claude) и размещённый на InfinityFree.",
+  "projects.site.link": "Исходный код на GitHub",
+  "projects.games.name": "Игры на Python: Snake и Racer",
+  "projects.games.desc": "Игры на Python для курса Principles of Programming 2. Snake — классическая «змейка»; в Racer игрок уворачивается от машин и собирает монеты.",
+  "projects.server.badge": "В процессе",
+  "projects.server.name": "Личный веб-хостинг сервер на Fedora",
+  "projects.server.desc": "Учебный проект: настройка собственного сервера для веб-хостинга на Fedora Linux. Пока не завершён.",
+  "plans.title": "Планы на будущее",
+  "plans.graduate": "Успешно окончить КБТУ.",
+  "plans.work": "Устроиться на работу.",
+  "plans.germany": "Переехать в Германию, жить и работать там и построить хорошую карьеру.",
+  "contact.title": "Контакты",
+  "contact.text": "Лучше всего писать мне на электронную почту.",
+  "contact.emailLabel": "Эл. почта",
+  "privacy.title": "Конфиденциальность",
+  "privacy.p1": "На сайте нет форм, аналитики и отслеживающих cookie, он не собирает персональные данные.",
+  "privacy.p2": "Сохраняется только выбранный язык — в вашем браузере (localStorage). Его можно удалить, очистив данные сайта.",
+  "privacy.p3": "Хостинг-провайдер (InfinityFree) может устанавливать технический cookie безопасности и вести стандартные серверные журналы.",
+  "footer.copy": "© 2026 Мурат Ахмуллаев",
+  "footer.source": "Исходный код",
+  "meta.title": "Мурат Ахмуллаев — студент КБТУ, Вычислительная техника и ПО",
+  "meta.description": "Личный сайт Мурата Ахмуллаева, студента 3 курса КБТУ (Вычислительная техника и программное обеспечение): образование, предметы, увлечения, проекты и планы.",
+  "menu.open": "Открыть меню",
+  "menu.close": "Закрыть меню",
+  "nav.label": "Основная навигация",
+  "lang.label": "Язык",
+  "brand.home": "Мурат Ахмуллаев — на главную"
+};
+
+===== FILE: src/js/i18n/kk.js =====
+/* Kazakh dictionary — same keys in en.js, ru.js and kk.js */
+window.I18N = window.I18N || {};
+window.I18N.kk = {
+  "skip": "Мазмұнға өту",
+  "brand": "Мурат Ахмуллаев",
+  "nav.education": "Білім",
+  "nav.subjects": "Пәндер",
+  "nav.activities": "Қызығушылықтар",
+  "nav.projects": "Жобалар",
+  "nav.plans": "Жоспарлар",
+  "nav.contact": "Байланыс",
+  "nav.privacy": "Құпиялылық",
+  "intro.greeting": "Сәлем, мен",
+  "intro.name": "Мурат Ахмуллаев",
+  "intro.lead": "ҚБТУ-дың 3-курс студентімін, 6B06102 «Есептеуіш техника және бағдарламалық қамтамасыз ету» білім беру бағдарламасы.",
+  "intro.text": "Бұл сайтта менің білімім, өткен пәндерім, қызығушылықтарым, жобаларым және болашаққа арналған жоспарларым туралы ақпарат бар.",
+  "intro.ctaProjects": "Жобаларым",
+  "intro.ctaContact": "Байланысу",
+  "education.title": "Білім",
+  "education.kbtu.name": "Қазақстан-Британ техникалық университеті (ҚБТУ)",
+  "education.kbtu.year": "3-курс, бакалавриат",
+  "education.kbtu.programme": "6B06102 «Есептеуіш техника және бағдарламалық қамтамасыз ету» білім беру бағдарламасы",
+  "education.school.name": "Бауыржан Момышұлы атындағы №131 мектеп-лицей",
+  "education.school.city": "Алматы",
+  "education.school.note": "ҚБТУ-ға дейінгі орта білім",
+  "subjects.title": "Өткен пәндер",
+  "subjects.intro": "ҚБТУ оқу орнында оқып бітірген пәндер.",
+  "subjects.oop.name": "Объектіге бағытталған бағдарламалау",
+  "subjects.oop.desc": "Кластар мен объектілер, инкапсуляция, мұрагерлік және полиморфизм.",
+  "subjects.pp1.name": "Principles of Programming 1",
+  "subjects.pp1.desc": "Бағдарламалау негіздері: айнымалылар, шарттар, циклдар, функциялар және массивтер.",
+  "subjects.pp2.name": "Principles of Programming 2",
+  "subjects.pp2.desc": "Python тілінде бағдарламалау, оның ішінде практикалық жоба ретінде шағын ойындар.",
+  "subjects.db.name": "Деректер қоры",
+  "subjects.db.desc": "Реляциялық деректер қорлары, деректерді модельдеу және SQL сұраулары.",
+  "subjects.calc1.name": "Calculus 1",
+  "subjects.calc1.desc": "Шектер, туындылар және интегралдарға кіріспе.",
+  "subjects.calc2.name": "Calculus 2",
+  "subjects.calc2.desc": "Интегралдау әдістері және олардың қолданылуы, тізбектер мен қатарлар.",
+  "subjects.soc.name": "Әлеуметтану",
+  "subjects.soc.desc": "Қоғам, әлеуметтік топтар мен институттар және олардың адамдардың мінез-құлқына әсері.",
+  "activities.title": "Қызығушылықтар мен жетістіктер",
+  "activities.hobbiesTitle": "Хоббилер және сабақтан тыс іс-әрекет",
+  "activities.gym.name": "Жаттығу залы",
+  "activities.gym.desc": "Жаттығу залында дене бітімімді жаттықтырамын.",
+  "activities.bachata.name": "Бачата",
+  "activities.bachata.desc": "Жергілікті би жарыстарына қатыстым, жеңістерім бар.",
+  "activities.guitar.name": "Гитара",
+  "activities.guitar.desc": "Бос уақытымда гитара тартамын.",
+  "activities.anime.name": "Аниме",
+  "activities.anime.desc": "Бос уақытымда аниме көремін.",
+  "activities.billiards.name": "Бильярд",
+  "activities.billiards.desc": "Бос уақытымда бильярд ойнаймын.",
+  "activities.achievementsTitle": "Жетістіктер",
+  "activities.olympiad.name": "Математика олимпиадасы",
+  "activities.olympiad.desc": "Мектепаралық математика пәнінен олимпиаданың жеңімпазы.",
+  "activities.dance.name": "Би жарыстары",
+  "activities.dance.desc": "Жергілікті бачата жарыстарындағы жеңістер.",
+  "projects.title": "Жобалар",
+  "projects.site.name": "Осы сайт",
+  "projects.site.desc": "Қазақ, орыс және ағылшын тілдеріндегі жеке сайт: HTML, CSS және JavaScript арқылы ЖИ-көмекшінің (Claude) көмегімен жасалып, InfinityFree хостингінде орналастырылған.",
+  "projects.site.link": "GitHub-тағы бастапқы код",
+  "projects.games.name": "Python ойындары: Snake және Racer",
+  "projects.games.desc": "Principles of Programming 2 курсы үшін Python тілінде жазылған ойындар. Snake — классикалық «жылан» ойыны; Racer-де ойыншы көліктерден жалтарып, тиын жинайды.",
+  "projects.server.badge": "Жұмыс үстінде",
+  "projects.server.name": "Fedora негізіндегі жеке веб-хостинг сервері",
+  "projects.server.desc": "Оқу жобасы: Fedora Linux жүйесінде өз веб-хостинг серверімді баптау. Әзірге аяқталған жоқ.",
+  "plans.title": "Болашаққа жоспарлар",
+  "plans.graduate": "ҚБТУ-ды сәтті бітіру.",
+  "plans.work": "Жұмысқа орналасу.",
+  "plans.germany": "Германияға көшіп, сонда тұрып, жұмыс істеп, жақсы мансап құру.",
+  "contact.title": "Байланыс",
+  "contact.text": "Маған электрондық пошта арқылы жазған дұрыс.",
+  "contact.emailLabel": "Эл. пошта",
+  "privacy.title": "Құпиялылық",
+  "privacy.p1": "Сайтта формалар, аналитика және бақылау cookie файлдары жоқ, ол жеке деректерді жинамайды.",
+  "privacy.p2": "Тек таңдалған тіл ғана сіздің браузеріңізде (localStorage) сақталады. Оны сайт деректерін тазалау арқылы өшіруге болады.",
+  "privacy.p3": "Хостинг провайдері (InfinityFree) техникалық қауіпсіздік cookie файлын орнатып, стандартты сервер журналдарын жүргізуі мүмкін.",
+  "footer.copy": "© 2026 Мурат Ахмуллаев",
+  "footer.source": "Бастапқы код",
+  "meta.title": "Мурат Ахмуллаев — ҚБТУ студенті, Есептеуіш техника және БҚ",
+  "meta.description": "ҚБТУ-дың 3-курс студенті Мурат Ахмуллаевтың жеке сайты (Есептеуіш техника және бағдарламалық қамтамасыз ету): білім, пәндер, қызығушылықтар, жобалар және жоспарлар.",
+  "menu.open": "Мәзірді ашу",
+  "menu.close": "Мәзірді жабу",
+  "nav.label": "Негізгі навигация",
+  "lang.label": "Тіл",
+  "brand.home": "Мурат Ахмуллаев — басты бет"
+};

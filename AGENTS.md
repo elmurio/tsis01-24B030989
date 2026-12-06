@@ -16,6 +16,9 @@ Instructions for any AI coding agent (Claude or other) working in this repositor
 # local preview
 python3 -m http.server 8000 --directory src      # open http://localhost:8000
 
+# translation completeness (must print OK)
+python docs/evidence/check_i18n.py
+
 # pre-release checks (must return nothing)
 grep -rn "http://" src/ | grep -v "localhost"     # no insecure assets or links
 grep -rniE "password|token|secret|api[_-]?key" src/ docs/ ai/

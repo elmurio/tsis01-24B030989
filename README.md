@@ -36,7 +36,29 @@ python3 -m http.server 8000 --directory src
 
 Deploy: upload the contents of `src/` into `htdocs/` on InfinityFree (File Manager or FTP), then open https://murat-ahmullaev.ifree.page and test all three languages on desktop and mobile.
 
-Release:
+## How to change content
+
+All visible text lives in three dictionaries with identical keys — never edit only one language:
+
+| What to change | Where |
+| --- | --- |
+| Any text (headings, descriptions, menu, privacy statement) | `src/js/i18n/en.js`, `ru.js`, `kk.js` — same key in all three files |
+| A new text block | add an element with `data-i18n="section.key"` to `src/index.html`, then the key to all three dictionaries |
+| Page title and meta description | keys `meta.title` and `meta.description` |
+| Colours and layout | CSS variables in `:root` at the top of `src/css/style.css` |
+
+The English text in `src/index.html` is the fallback for visitors without JavaScript, so keep it equal to `en.js`.
+
+After every change:
+
+```bash
+python docs/evidence/check_i18n.py            # all keys present in kk/ru/en, nothing left untranslated
+python docs/evidence/test_suite.py http://localhost:8000/ docs/evidence/test-run-local
+```
+
+Then raise the `?v=N` number on the changed CSS/JS files in `src/index.html` and upload `index.html` together with the changed files (otherwise browsers keep the old copy). Facts on the site may come only from the *Scope* list in `docs/01_requirements.md`; Kazakh changes are checked by a fluent Kazakh speaker.
+
+## Release
 
 ```bash
 git tag v1.0

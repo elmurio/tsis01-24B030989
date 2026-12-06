@@ -82,7 +82,7 @@ with sync_playwright() as p:
     letters = sorted(set(re.findall("[әғқңөұүһі]", main_text)))
     keys = page.evaluate("[Object.keys(I18N.en).length, Object.keys(I18N.ru).length, Object.keys(I18N.kk).length, Object.keys(I18N.en).filter(k => !(k in I18N.kk) || !(k in I18N.ru)).length]")
     ascii_words = page.evaluate("""[...document.querySelectorAll('[data-i18n]')].map(e => e.textContent)
-        .filter(t => /^[A-Za-z ,.'-]+$/.test(t) && !/^(Calculus [12]|Principles of Programming [12]|GitHub)$/.test(t))""")
+        .filter(t => /^[A-Za-z0-9 ,.'-]+$/.test(t) && !/^(GitHub)$/.test(t))""")
     record("T-04", "KK completeness", len(letters) >= 6 and keys[0] == keys[1] == keys[2] and keys[3] == 0 and not ascii_words,
            f"Kazakh letters found={''.join(letters)}; keys en/ru/kk={keys[:3]}; missing={keys[3]}; English-only strings={ascii_words}")
     ctx.close()
@@ -310,6 +310,64 @@ with sync_playwright() as p:
             ctx.close()
     record("T-24", "Screenshots reviewed; header fits at 1024-1920 px in kk/ru/en", not header_issues,
            f"screenshots saved in {OUT}; header problems={header_issues}")
+
+    # T-32: rendered contrast of every visible text element, normal / hover / focus / active states (review R-06)
+    CONTRAST_JS = """(sel) => {
+      const parse = c => { const m = c.match(/[\\d.]+/g).map(Number); return {r:m[0], g:m[1], b:m[2], a: m.length > 3 ? m[3] : 1}; };
+      const lin = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      const L = c => 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+      const blend = (top, bottom) => ({r: top.r * top.a + bottom.r * (1 - top.a), g: top.g * top.a + bottom.g * (1 - top.a), b: top.b * top.a + bottom.b * (1 - top.a), a: 1});
+      const bgOf = el => { const layers = []; for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c.a > 0) { layers.push(c); if (c.a === 1) break; } }
+        let base = parse(getComputedStyle(document.body).backgroundColor); for (let i = layers.length - 1; i >= 0; i--) base = blend(layers[i], base); return base; };
+      const ratio = el => { const bg = bgOf(el); const fg = blend(parse(getComputedStyle(el).color), bg); const a = L(fg), b = L(bg); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+      const els = sel ? [document.querySelector(sel)] : [...document.querySelectorAll('body *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden');
+      return els.map(e => ({t: e.textContent.trim().slice(0, 25), r: Math.round(ratio(e) * 100) / 100}));
+    }"""
+    worst = []
+    for code in ["kk", "ru", "en"]:
+        ctx, page = open_page(browser, 1280, 800, lang=code)
+        page.evaluate("document.querySelectorAll('.reveal').forEach(e => e.classList.add('is-visible'))")
+        page.wait_for_timeout(700)
+        normal = page.evaluate(CONTRAST_JS, None)
+        worst += [("normal", code, x["t"], x["r"]) for x in normal if x["r"] < 4.5]
+        if code == "en":
+            states = []
+            for sel in ['.site-nav a[href="#projects"]', ".button-ghost", ".button", '[data-testid="lang-ru"]', ".link"]:
+                page.hover(sel)
+                page.wait_for_timeout(300)
+                states.append(("hover " + sel, page.evaluate(CONTRAST_JS, sel)[0]["r"]))
+                page.focus(sel)
+                states.append(("focus " + sel, page.evaluate(CONTRAST_JS, sel)[0]["r"]))
+            states.append(("active language button", page.evaluate(CONTRAST_JS, '[data-testid="lang-en"]')[0]["r"]))
+            worst += [(s, code, "", r) for s, r in states if r < 4.5]
+            min_state = min(r for _, r in states)
+            min_normal = min(x["r"] for x in normal)
+            checked = len(normal)
+        ctx.close()
+    record("T-32", "Rendered contrast incl. hover/focus/active", not worst,
+           f"{checked} text elements per language checked; lowest normal ratio (en)={min_normal}; lowest hover/focus/active ratio={min_state}; below 4.5={worst}")
+
+    # T-33: keyboard — Shift+Tab goes back, Escape closes the mobile menu and returns focus (review R-06)
+    ctx, page = open_page(browser, 375, 812, lang="en")
+    page.keyboard.press("Tab")
+    page.keyboard.press("Tab")
+    page.keyboard.press("Tab")
+    on_menu = page.evaluate("document.activeElement.getAttribute('data-testid')")
+    page.keyboard.press("Enter")
+    page.wait_for_timeout(350)
+    opened = page.locator('[data-testid="menu"]').get_attribute("aria-expanded")
+    page.keyboard.press("Tab")
+    first_link = page.evaluate("document.activeElement.textContent.trim()")
+    page.keyboard.press("Shift+Tab")
+    back = page.evaluate("document.activeElement.getAttribute('data-testid')")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(350)
+    closed = page.locator('[data-testid="menu"]').get_attribute("aria-expanded")
+    focus_after = page.evaluate("document.activeElement.getAttribute('data-testid')")
+    record("T-33", "Keyboard: Enter opens menu, Shift+Tab back, Escape closes",
+           on_menu == "menu" and opened == "true" and first_link == "Education" and back == "menu" and closed == "false" and focus_after == "menu",
+           f"3rd Tab on={on_menu}; after Enter aria-expanded={opened}; next Tab={first_link}; Shift+Tab={back}; after Escape aria-expanded={closed}, focus={focus_after}")
+    ctx.close()
 
     browser.close()
 

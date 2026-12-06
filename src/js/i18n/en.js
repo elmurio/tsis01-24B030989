@@ -73,7 +73,7 @@ window.I18N.en = {
   "contact.text": "The best way to reach me is by e-mail.",
   "contact.emailLabel": "E-mail",
   "privacy.title": "Privacy",
-  "privacy.p1": "This website has no forms, analytics or tracking cookies and does not collect any personal data.",
+  "privacy.p1": "The website itself does not collect personal data: it has no forms, analytics or tracking cookies.",
   "privacy.p2": "The only thing saved is your language choice, stored in your own browser (localStorage). You can delete it by clearing the site data.",
   "privacy.p3": "The hosting provider (InfinityFree) may set a technical security cookie and keep standard server logs.",
   "footer.copy": "© 2026 Murat Ahmullaev",
