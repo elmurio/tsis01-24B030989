@@ -13,7 +13,7 @@ Status values: **planned** → **drafted** → **reviewed** (checked against the
 | `education` | KBTU; programme 6B06102 "Computer Systems and Software"; School-Lyceum No. 131 named after Bauyrzhan Momyshuly, Almaty | Author | planned | planned | planned |
 | `subjects` | OOP, Sociology, Calculus 1, Calculus 2, Principles of Programming 1 and 2, Databases — one-line description each, no grades | Author; descriptions drafted with Claude and checked by me | planned | planned | planned |
 | `activities` | Sport (gym training), dance — bachata (local competitions, some wins), guitar, anime, billiards; school mathematics olympiad winner's diploma (mentioned in text only) | Author | planned | planned | planned |
-| `projects` | This website; Python games from PP2 (Snake; Racer — dodge cars, collect coins) with link to https://github.com/elmurio/pp2; personal web-hosting server on Fedora (unfinished, learning project) | Author | planned | planned | planned |
+| `projects` | This website; Python games from PP2 (Snake; Racer — dodge cars, collect coins) — no link to the code; personal web-hosting server on Fedora (unfinished, learning project) | Author | planned | planned | planned |
 | `plans` | Graduate successfully, start working, move to Germany to live and build a career | Author | planned | planned | planned |
 | `contact` | University e-mail as a `mailto:` link; GitHub profile link | Author | planned | planned | planned |
 | `privacy` | Short privacy statement (what is and is not collected) | Author; drafted with Claude | planned | planned | planned |
@@ -51,7 +51,8 @@ Every reused item added later must be recorded in `LICENSES.md` before it is com
 | Projects and plans (incl. moving to Germany) | Public | Author confirmed he is comfortable publishing these. |
 | University e-mail m_ahmullaev@kbtu.kz | Public | Only contact channel. |
 | Student ID (24B030989) | Private | Not shown on the site; appears only in the repository name and `submission.json` because the course requires it. |
-| GitHub profile (https://github.com/elmurio) and public repo https://github.com/elmurio/pp2 | Public | Linked from the site as professional links (decided during planning, approved by the author). Before release, the public repos are checked for secrets and private data. |
+| GitHub profile (https://github.com/elmurio) | Public | Linked from the site as a professional link (decided during planning, approved by the author). Before release, every repository visible on the profile is checked for secrets and private data (see finding F-01). |
+| Code of the PP2 games (repository `pp2`) | Omitted (no link from the site) | Contains a database password and made-up phone numbers — see finding F-01. The games are described in text only. |
 | Photo of me | Omitted | Author's decision. |
 | Phone number, home address, date of birth, ID documents | Omitted | Forbidden by the assignment / unnecessary. |
 | Family members, friends, classmates, other dancers | Omitted | Information about other people is not published, so no permissions are needed. |
@@ -72,6 +73,14 @@ The site contains no photographs of or information about any other person, so no
 | Bias in generated text | AI produces boastful or generic "marketing" tone, clichés, gendered or cultural stereotypes, or a lower-quality Kazakh version than Russian/English. | Medium / medium | Ask for a neutral, factual tone; compare the three versions side by side so that none says more or less than the others; have the Kazakh version checked and corrected by fluent Kazakh-speaking reviewers. | Side-by-side review of kk / ru / en (AC-04). |
 | Account security | Someone takes over the GitHub, InfinityFree or e-mail account and changes the site, or credentials leak through the public repo. | Low / high | Strong unique passwords, 2FA on GitHub and e-mail; FTP/hosting credentials never stored in the repo (`.gitignore` for local files); no test logins because there is no authentication. | `git log -p` checked for secrets before tagging; GitHub secret-scanning alerts watched. |
 | Visitor privacy | Visitors are tracked without knowing. | Low / medium | No forms, analytics, trackers or third-party scripts; only the language choice is saved in `localStorage`; the privacy statement says so and also mentions that the hosting provider (InfinityFree) may set a technical security cookie and keep server logs. | AC-15. |
+
+### Findings during the review
+
+| ID | Date | Finding | Risk category | Action taken |
+| --- | --- | --- | --- | --- |
+| F-01 | 2026-12-06 | While checking the planned link to my public PP2 course repository (opened in a private browser window, logged out), I found a hard-coded PostgreSQL password in the code, similar to passwords I really use, and made-up phone numbers used as test data in a project. | Oversharing, account security | The link to the PP2 repository was removed from the plan and from all documents; Snake and Racer are described on the site without a link (AC-10 changed accordingly). I am changing the leaked password and any account that used a similar one myself. A secret stays in the Git history even after it is deleted from the code, so the repository needs to be cleaned or made private before the GitHub profile link goes live. |
+
+Lesson: every link from the site is checked from a logged-out browser before publishing, including the repositories reachable from a linked profile.
 
 ## Contact method
 

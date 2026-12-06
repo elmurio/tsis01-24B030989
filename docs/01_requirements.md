@@ -38,7 +38,7 @@ Content facts that the site may state (provided by the author, not to be expande
 - Completed subjects: Object-Oriented Programming, Sociology, Calculus 1, Calculus 2, Principles of Programming 1, Principles of Programming 2, Databases.
 - Hobbies: sport (gym training), dance — bachata (took part in local competitions, with some wins), guitar, anime, billiards.
 - Achievement: winner's diploma of a school mathematics olympiad.
-- Projects: this website; Python games made in PP2 (Snake; Racer, where the player dodges cars and collects coins), public code at https://github.com/elmurio/pp2; a learning personal web-hosting server on Fedora (not finished, no public link).
+- Projects: this website; Python games made in PP2 (Snake; Racer, where the player dodges cars and collects coins) — described without a link (the code repository is not safe to publish, see `02_content_privacy.md`); a learning personal web-hosting server on Fedora (not finished, no public link).
 - Plans: graduate successfully, start working, move to Germany to live and build a career there.
 - Contact: m_ahmullaev@kbtu.kz; GitHub profile https://github.com/elmurio.
 
@@ -156,7 +156,7 @@ Only real checkpoints and real feedback are recorded here and in `08_checkpoints
 
 **US-05** (FR-07, FR-08, FR-09) — As a recruiter, I want to see activities, projects and plans, so that I can judge interests and skills.
 - **AC-09** Given the Activities section, When I read it, Then hobbies (gym, bachata, guitar, anime, billiards), the bachata competitions and the school mathematics olympiad diploma are shown, without exaggeration.
-- **AC-10** Given the Projects section, When I read it, Then this website, the Snake and Racer games and the Fedora hosting server are described, the server is marked as unfinished, the games link to https://github.com/elmurio/pp2, and every link opens over HTTPS.
+- **AC-10** Given the Projects section, When I read it, Then this website, the Snake and Racer games and the Fedora hosting server are described, the server is marked as unfinished, the games have no link to their code, and every link that is present opens over HTTPS.
 - **AC-11** Given the Plans section, When I read it, Then the study and career plans (graduate, start working, move to Germany) are shown.
 
 **US-06** (FR-11, NFR-01) — As a mobile visitor, I want a layout that fits my phone, so that I can read and navigate without zooming.
