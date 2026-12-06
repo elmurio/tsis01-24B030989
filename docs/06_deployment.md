@@ -9,7 +9,7 @@
 | Claude (claude.ai) | Vibe-coding platform (planning, implementation, testing, fixes) | https://claude.ai | Yes |
 | ChatGPT (chatgpt.com, free plan) | Independent agentic review (T7) | https://chatgpt.com | Yes |
 
-Nothing was bought: free hosting, free subdomain, free AI plans.
+Nothing was bought for this project: free hosting and free subdomain; Claude was used through an existing subscription (a family member's account that I already used for my studies), ChatGPT through its free plan.
 
 ## Public URL
 

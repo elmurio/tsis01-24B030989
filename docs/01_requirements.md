@@ -45,8 +45,8 @@ Content facts that the site may state (provided by the author, not to be expande
 ## Constraints
 
 - Deadline: 6 December 2026, 23:59 (UTC+5). Only the commit tagged `v1.0` and entered in the MS Form is graded.
-- Hosting: InfinityFree free plan and free subdomain only; nothing may be bought (hosting, domain, AI subscriptions).
-- Vibe-coding platform: Claude (free tokens only).
+- Hosting: InfinityFree free plan and free subdomain only; nothing may be bought for the project (hosting, domain, AI subscriptions).
+- Vibe-coding platform: Claude (claude.ai), used through an existing subscription of a family member's account that I already used for my studies; no subscription was bought for this project.
 - The repository is public: no passwords, tokens, hosting credentials, phone number, address, grades, documents or private photos, including in the commit history.
 - Required markers for automated checks: `data-testid` language buttons, `data-section` blocks, `<meta charset="utf-8">`, viewport meta, meaningful `<title>`, alt text on every image, no horizontal scroll at 375 px, no `http://` assets.
 - Individual work: the design and text must be my own and must not resemble another student's site.
