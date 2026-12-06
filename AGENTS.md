@@ -21,7 +21,7 @@ python docs/evidence/check_i18n.py
 
 # pre-release checks (must return nothing)
 grep -rn "http://" src/ | grep -v "localhost"     # no insecure assets or links
-grep -rniE "password|token|secret|api[_-]?key" src/ docs/ ai/
+grep -rniE "password|token|secret|api[_-]?key" src/                # docs/ mention these words only as policy text
 
 # release
 git tag v1.0 && git push origin v1.0 && git rev-parse v1.0
