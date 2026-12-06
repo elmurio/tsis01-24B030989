@@ -94,15 +94,14 @@ Prioritised backlog (MoSCoW → `priority` in the CSV: Must = high, Should = med
 
 ### Changes after supervision checkpoints
 
-Only real checkpoints and real feedback are recorded here and in `08_checkpoints.md`. If a checkpoint did not take place, that is stated instead.
+No supervision checkpoints took place: the teacher gave the assignment and the deadline, and the project was done independently. Changes to the backlog therefore came from my own checks, not from teacher feedback (details in `08_checkpoints.md`):
 
-| Checkpoint | Date | Feedback received | What changed in the backlog / requirements |
-| --- | --- | --- | --- |
-| #01 Requirements approval | — | (to be filled in) | (to be filled in) |
-| #02 Design approval | — | (to be filled in) | (to be filled in) |
-| #03 Prototype review | — | (to be filled in) | (to be filled in) |
-| #04 Quality review | — | (to be filled in) | (to be filled in) |
-| #05 Launch review | — | (to be filled in) | (to be filled in) |
+| When | Source | What changed in the backlog / requirements |
+| --- | --- | --- |
+| Planning | My own check of the PP2 repository (F-01) | Link to the PP2 code removed; AC-10 changed to "no link to the games' code" |
+| Iteration 1 | My manual test on a phone (DEF-01) | Compact two-column mobile menu; AC-13 now requires the menu to cover less than half of the screen |
+| Iteration 1 | Re-test on the deployed site (DEF-02) | Cache-busting rule added to `AGENTS.md` |
+| Iteration 2 | Screenshot review during testing (DEF-03) | Desktop header must stay in one row in all languages; compact menu below 1152 px |
 
 ## Functional requirements
 
