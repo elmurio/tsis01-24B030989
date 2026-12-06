@@ -1,0 +1,12 @@
+# local credentials and secrets — never commit
+.env
+*.env
+*credentials*
+*.ftpconfig
+sftp-config.json
+.vscode/sftp.json
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

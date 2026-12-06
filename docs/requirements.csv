@@ -1,0 +1,47 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch between Kazakh, Russian and English on every main page using buttons data-testid=lang-kk, lang-ru, lang-en",high,1
+FR-02,FR,,"Switching language replaces all visible text (content, navigation, buttons) and sets <html lang> to kk, ru or en",high,1
+FR-03,FR,,"Chosen language is remembered across reloads; first visit uses kk or ru if the browser prefers it, otherwise English",medium,2
+FR-04,FR,,"Home page shows a short introduction (name, KBTU, year, programme) in the intro section",high,1
+FR-05,FR,,"Education section shows KBTU, programme 6B06102 Computer Systems and Software, and School-Lyceum No. 131 named after Bauyrzhan Momyshuly (Almaty)",high,1
+FR-06,FR,,Subjects section lists the completed subjects each with an accurate one-line description,high,1
+FR-07,FR,,"Activities section shows hobbies, extracurricular activities and achievements",high,1
+FR-08,FR,,Projects section describes the projects; links only to resources safe to publish; unfinished work is labelled unfinished,high,1
+FR-09,FR,,Plans section describes study and career plans,high,1
+FR-10,FR,,Contact section offers an e-mail link and the privacy section contains a short privacy statement,high,1
+FR-11,FR,,Navigation menu links to every section and collapses behind a button data-testid=menu on narrow screens,high,1
+FR-12,FR,,Each language has its own meaningful <title> and meta description,medium,2
+FR-13,FR,,Sections appear with light animations that are disabled when the visitor prefers reduced motion,low,2
+NFR-01,NFR,,"Responsiveness: no horizontal scrolling at 375 px; layout tested at 375, 768 and >=1280 px",high,1
+NFR-02,NFR,,Usability: any section reachable in at most 2 clicks or taps; same terminology across all three languages,high,1
+NFR-03,NFR,,"Accessibility: semantic landmarks, one h1, alt text on every image, visible focus, contrast >= 4.5:1 (WCAG 2.1 AA), Lighthouse Accessibility >= 90",high,2
+NFR-04,NFR,,Privacy: no private or omitted items from 02_content_privacy.md on the site or in the repository; only the language choice is stored in localStorage,high,1
+NFR-05,NFR,,Security: HTTPS only; no http:// assets; no third-party scripts; no secrets in the repository or its history,high,1
+NFR-06,NFR,,Performance: total page weight under 500 KB; Lighthouse Performance (mobile) >= 85 on the deployed site,medium,2
+NFR-07,NFR,,Maintainability: translatable text separated from layout (one dictionary per language); no unused code or placeholder text; README and AGENTS explain how to change content,medium,2
+NFR-08,NFR,,Internationalisation: UTF-8 files and meta charset; Kazakh letters display correctly on the deployed site,high,1
+NFR-09,NFR,,"Compatibility: current Chrome, Firefox, Edge on desktop; Chrome Android and Safari iOS on mobile",medium,2
+US-01,US,FR-01,"As a Russian-speaking visitor I want to read the site in Russian, so that I understand everything without translating",high,1
+US-02,US,FR-01,"As a Kazakh-speaking visitor I want to read the site in Kazakh, so that I can use my native language",high,1
+US-03,US,FR-03,"As an English-speaking recruiter I want to see the site in English and understand who Murat is right away, so that I can decide whether to read on",medium,2
+US-04,US,FR-05,"As the course teacher I want to find education and completed subjects quickly, so that I can check the required content",high,1
+US-05,US,FR-08,"As a recruiter I want to see activities, projects and plans, so that I can judge interests and skills",high,1
+US-06,US,FR-11,"As a mobile visitor I want a layout that fits my phone, so that I can read and navigate without zooming",high,1
+US-07,US,FR-10,"As a visitor I want to contact Murat and know what happens with my data, so that I can reach him safely",high,1
+US-08,US,NFR-03,"As a keyboard-only visitor I want to use the whole site without a mouse, so that I am not excluded",high,2
+AC-01,AC,US-01,"Given the home page is open in another language, When I click RU, Then all visible text is in Russian and <html lang> is ru",high,1
+AC-02,AC,US-01,"Given I chose Russian, When I reload the page, Then the site is still in Russian",medium,2
+AC-03,AC,US-02,"Given I am in any section, When I click KK, Then all visible text, the navigation and the page title are in Kazakh and <html lang> is kk",high,1
+AC-04,AC,US-02,"Given the Kazakh version is shown, When I look at the text, Then Kazakh-specific letters display correctly and no Russian or English text is left untranslated",high,1
+AC-05,AC,US-03,"Given my browser prefers neither Kazakh nor Russian and I have no saved choice, When I open the site, Then it opens in English and <html lang> is en",medium,2
+AC-06,AC,US-03,"Given the home page is open, When I read the top of the page, Then I see the name, KBTU, the year of study and the programme without scrolling on a 1280 px screen",high,1
+AC-07,AC,US-04,"Given the site in any language, When I open the Education section, Then KBTU, programme 6B06102 and School-Lyceum No. 131 (Almaty) are shown",high,1
+AC-08,AC,US-04,"Given the Subjects section, When I read it, Then all seven completed subjects are listed each with a short description and no grades are shown",high,1
+AC-09,AC,US-05,"Given the Activities section, When I read it, Then hobbies (sport, dance, guitar, anime, billiards), the dance competitions and the school mathematics olympiad diploma are shown without exaggeration",high,1
+AC-10,AC,US-05,"Given the Projects section, When I read it, Then this website, the Snake and Racer games and the Fedora hosting server are described, the server is marked unfinished, and every link opens over HTTPS",high,1
+AC-11,AC,US-05,"Given the Plans section, When I read it, Then the study and career plans (graduate, start working, move to Germany) are shown",high,1
+AC-12,AC,US-06,"Given a 375 px wide screen, When the page loads, Then there is no horizontal scrolling and text is readable without zooming",high,1
+AC-13,AC,US-06,"Given a 375 px wide screen, When I tap the menu button, Then the navigation and the three language buttons appear, and choosing a section closes the menu and shows that section",high,1
+AC-14,AC,US-07,"Given the Contact section, When I click the e-mail link, Then my mail app opens a new message to m_ahmullaev@kbtu.kz",high,1
+AC-15,AC,US-07,"Given the Privacy section in any language, When I read it, Then it says that no forms, analytics or tracking cookies are used, only the language choice is stored in my browser, and the host may use a technical security cookie and server logs",high,1
+AC-16,AC,US-08,"Given the home page, When I press Tab repeatedly, Then a skip to content link appears first and every link and button receives a visible focus outline in a logical order",high,2
