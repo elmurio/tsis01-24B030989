@@ -53,7 +53,7 @@ window.I18N.en = {
   "activities.billiards.desc": "Playing billiards in my free time.",
   "activities.achievementsTitle": "Achievements",
   "activities.olympiad.name": "Mathematics olympiad",
-  "activities.olympiad.desc": "Winner's diploma of the school mathematics olympiad.",
+  "activities.olympiad.desc": "Winner's diploma of an inter-school mathematics olympiad.",
   "activities.dance.name": "Dance competitions",
   "activities.dance.desc": "Wins at local bachata competitions.",
   "projects.title": "Projects",

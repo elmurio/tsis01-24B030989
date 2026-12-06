@@ -37,7 +37,7 @@ AC-05,AC,US-03,"Given my browser prefers neither Kazakh nor Russian and I have n
 AC-06,AC,US-03,"Given the home page is open, When I read the top of the page, Then I see the name, KBTU, the year of study and the programme without scrolling on a 1280 px screen",high,1
 AC-07,AC,US-04,"Given the site in any language, When I open the Education section, Then KBTU, programme 6B06102 and School-Lyceum No. 131 (Almaty) are shown",high,1
 AC-08,AC,US-04,"Given the Subjects section, When I read it, Then all seven completed subjects are listed each with a short description and no grades are shown",high,1
-AC-09,AC,US-05,"Given the Activities section, When I read it, Then hobbies (gym, bachata, guitar, anime, billiards), the bachata competitions and the school mathematics olympiad diploma are shown without exaggeration",high,1
+AC-09,AC,US-05,"Given the Activities section, When I read it, Then hobbies (gym, bachata, guitar, anime, billiards), the bachata competitions and the inter-school mathematics olympiad diploma are shown without exaggeration",high,1
 AC-10,AC,US-05,"Given the Projects section, When I read it, Then this website, the Snake and Racer games and the Fedora hosting server are described, the server is marked unfinished, the games have no link to their code, and every link that is present opens over HTTPS",high,1
 AC-11,AC,US-05,"Given the Plans section, When I read it, Then the study and career plans (graduate, start working, move to Germany) are shown",high,1
 AC-12,AC,US-06,"Given a 375 px wide screen, When the page loads, Then there is no horizontal scrolling and text is readable without zooming",high,1

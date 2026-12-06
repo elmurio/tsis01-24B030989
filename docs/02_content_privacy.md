@@ -12,7 +12,7 @@ Status values: **planned** → **drafted** → **reviewed** (checked against the
 | `intro` | Name, 3rd-year KBTU student, programme, one-sentence introduction | Author | planned | planned | planned |
 | `education` | KBTU; programme 6B06102 "Computer Systems and Software"; School-Lyceum No. 131 named after Bauyrzhan Momyshuly, Almaty | Author | planned | planned | planned |
 | `subjects` | OOP, Sociology, Calculus 1, Calculus 2, Principles of Programming 1 and 2, Databases — one-line description each, no grades | Author; descriptions drafted with Claude and checked by me | planned | planned | planned |
-| `activities` | Sport (gym training), dance — bachata (local competitions, some wins), guitar, anime, billiards; school mathematics olympiad winner's diploma (mentioned in text only) | Author | planned | planned | planned |
+| `activities` | Sport (gym training), dance — bachata (local competitions, some wins), guitar, anime, billiards; inter-school mathematics olympiad winner's diploma (mentioned in text only) | Author | planned | planned | planned |
 | `projects` | This website; Python games from PP2 (Snake; Racer — dodge cars, collect coins) — no link to the code; personal web-hosting server on Fedora (unfinished, learning project) | Author | planned | planned | planned |
 | `plans` | Graduate successfully, start working, move to Germany to live and build a career | Author | planned | planned | planned |
 | `contact` | University e-mail as a `mailto:` link; GitHub profile link | Author | planned | planned | planned |
@@ -47,7 +47,7 @@ Every reused item added later must be recorded in `LICENSES.md` before it is com
 | Grades, GPA, transcripts | Omitted | Forbidden by the assignment. |
 | Hobbies (gym training, bachata dance, guitar, anime, billiards) | Public | Required content. |
 | Bachata competition participation and wins | Public (general wording) | Stated as "took part in local competitions, with some wins" — no names of events, dates, places or other dancers. |
-| School mathematics olympiad winner's diploma | Public (text only) | The diploma itself (a document) is omitted. |
+| Inter-school mathematics olympiad winner's diploma | Public (text only) | The diploma itself (a document) is omitted. |
 | Projects and plans (incl. moving to Germany) | Public | Author confirmed he is comfortable publishing these. |
 | University e-mail m_ahmullaev@kbtu.kz | Public | Only contact channel. |
 | Student ID (24B030989) | Private | Not shown on the site; appears only in the repository name and `submission.json` because the course requires it. |
@@ -61,7 +61,7 @@ Every reused item added later must be recorded in `LICENSES.md` before it is com
 
 ## Permissions
 
-The site contains no photographs of or information about any other person, so no permissions were needed. If such content is added later, written permission from that person is obtained first and recorded here (who, what, date) before publishing.
+The site contains no photographs of or information about any other person, so no permissions were needed. The friend who reviewed the Kazakh text is named in the repository only by her initials (Z. R.) with her role; her full name is not published. If such content is added later, written permission from that person is obtained first and recorded here (who, what, date) before publishing.
 
 ## Risk assessment: oversharing, copyright, false claims, bias, account security
 

@@ -111,7 +111,7 @@
   "test_id": "T-19",
   "name": "No broken or insecure assets, no errors",
   "result": "PASS",
-  "actual": "failed=[]; console errors=[]; insecure requests=[]; page weight=53.1 KB"
+  "actual": "failed=[]; console errors=[]; insecure requests=[]; page weight=53.2 KB"
  },
  {
   "test_id": "T-20",

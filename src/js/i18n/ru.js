@@ -53,7 +53,7 @@ window.I18N.ru = {
   "activities.billiards.desc": "Играю в бильярд в свободное время.",
   "activities.achievementsTitle": "Достижения",
   "activities.olympiad.name": "Олимпиада по математике",
-  "activities.olympiad.desc": "Диплом победителя школьной олимпиады по математике.",
+  "activities.olympiad.desc": "Диплом победителя межшкольной олимпиады по математике.",
   "activities.dance.name": "Танцевальные соревнования",
   "activities.dance.desc": "Победы на локальных соревнованиях по бачате.",
   "projects.title": "Проекты",
