@@ -61,7 +61,7 @@ Every reused item added later must be recorded in `LICENSES.md` before it is com
 
 ## Permissions
 
-The site contains no photographs of or information about any other person, so no permissions were needed. The friend who reviewed the Kazakh text is named in the repository only by her initials (Z. R.) with her role; her full name is not published. If such content is added later, written permission from that person is obtained first and recorded here (who, what, date) before publishing.
+The site contains no photographs of or information about any other person, so no permissions were needed. Rakhat Zaure, who reviewed the Kazakh text, agreed to be named with her full name in the report and the repository (consent given to the author on 2026-12-06). The second reviewer is not named. If such content is added later, written permission from that person is obtained first and recorded here (who, what, date) before publishing.
 
 ## Risk assessment: oversharing, copyright, false claims, bias, account security
 

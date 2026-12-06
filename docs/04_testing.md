@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All test results are in [`tests.csv`](tests.csv) (30 tests, every acceptance criterion AC-01 … AC-16 is covered at least once). Only tests that were really executed are listed. Tests that are still planned are listed at the end of this file and are added to `tests.csv` only after they are run.
+All test results are in [`tests.csv`](tests.csv) (31 tests, every acceptance criterion AC-01 … AC-16 is covered at least once). Only tests that were really executed are listed. Tests that are still planned are listed at the end of this file and are added to `tests.csv` only after they are run.
 
 ## Requirements traceability
 
@@ -9,7 +9,7 @@ All test results are in [`tests.csv`](tests.csv) (30 tests, every acceptance cri
 | AC-01 | FR-01, FR-02 | T-01 | PASS |
 | AC-02 | FR-03 | T-02 | PASS |
 | AC-03 | FR-01, FR-02, FR-12 | T-03 | PASS |
-| AC-04 | FR-02, NFR-08 | T-04 (automated), T-30 (fluent Kazakh speaker) | FAIL → fixed (DEF-04) → PASS |
+| AC-04 | FR-02, NFR-08 | T-04 (automated), T-30, T-31 (two fluent Kazakh speakers) | FAIL → fixed (DEF-04) → PASS |
 | AC-05 | FR-03 | T-05, T-17 | PASS |
 | AC-06 | FR-04 | T-06 | PASS |
 | AC-07 | FR-05 | T-07 | PASS |
@@ -55,7 +55,8 @@ All test results are in [`tests.csv`](tests.csv) (30 tests, every acceptance cri
 | --- | --- | --- | --- | --- |
 | 2026-12-06 | Murat Ahmullaev (author) | Desktop and own phone, deployed site over HTTPS | Whole site: all three languages, navigation, links, layout, animations | Everything works; design and transitions fine. On the phone the open menu covered almost the whole page → **DEF-01** |
 | 2026-12-06 | Murat Ahmullaev (author) | Phone, deployed site | Re-test after uploading the fix | Old menu still shown in the normal tab → **DEF-02**; new menu visible in an incognito tab → files on the server are correct |
-| 2026-12-06 | Z. R. — friend of the author, fluent Kazakh speaker (another person, not the author) | Numbered PDF with all 84 Kazakh strings and their Russian meaning (`evidence/kk-review-sheet.pdf`) | Kazakh text quality | 4 corrections proposed, 80 strings without remarks → **DEF-04** (3 accepted, 1 rejected with reason). When she opened the deployed site in the Instagram in-app browser, a Google Safe Browsing "deceptive site" warning was shown — see `06_deployment.md` (hosting limitation), which is why the review was done from the PDF |
+| 2026-12-06 | Rakhat Zaure (Рахат Зауре) — friend of the author, fluent Kazakh speaker (another person, not the author) | Deployed site, her own device | Kazakh text on the live site | Sent screenshots from the site and corrected wording for 4 strings → **DEF-04** (3 accepted, 1 rejected with reason). She opened the site without problems |
+| 2026-12-06 | Second friend of the author, fluent Kazakh speaker (another person, not the author) | Numbered PDF with all 84 Kazakh strings and their Russian meaning (`evidence/kk-review-sheet.pdf`) | Kazakh text quality | No remarks: the text sounds natural and the wording is clear |
 
 ## Defects and corrections
 
@@ -63,7 +64,7 @@ All test results are in [`tests.csv`](tests.csv) (30 tests, every acceptance cri
 | --- | --- | --- | --- | --- | --- |
 | DEF-01 | Author, manual test on a phone, 2026-12-06 | Open mobile menu covered 554 of 812 px (68%) of the screen; seven full-width buttons with mostly empty space; the page was not visible | Compact two-column menu (four columns from 600 px), adaptive font size, odd last link spans the row so "Конфиденциальность" is not broken; menu height 333 of 812 px (41%); checked at 375 and 320 px in kk / ru / en | `24b9f69` | T-13, T-29; screenshots `evidence/screenshots/def-01-mobile-menu-before.png` / `-after.png` |
 | DEF-02 | Author, re-test on the deployed site, 2026-12-06 | After re-uploading `css/style.css` the phone still showed the old menu | Cause confirmed: the browser used a cached copy (the incognito tab showed the new version). CSS and JS are now linked as `file?v=N`; the rule "raise `v` after every CSS/JS change and re-upload `index.html`" is in `AGENTS.md` | `ee83c41` | T-29 |
-| DEF-04 | Z. R., review of the Kazakh text, 2026-12-06 | Three Kazakh strings were unnatural or not exact: #31 subjects intro ("ҚБТУ-да оқып біткен курстарым"), #49 gym ("Жаттығу залында жаттығамын" — repetition), #60 olympiad ("мектептік" = school; it was actually an inter-school olympiad) | Replaced with her wording: "ҚБТУ оқу орнында оқып бітірген пәндер" (her "КБТУ" written with Kazakh Қ as everywhere on the site), "Жаттығу залында дене бітімімді жаттықтырамын", "Мектепаралық математика пәнінен олимпиаданың жеңімпазы". The olympiad fact was confirmed by the author and corrected in ru/en and in the requirements as well. Rejected: #68 Racer — her "озып" (overtaking) changes the meaning (the player dodges cars) and she wrote the game name in Cyrillic; the reviewer had not seen the game | see commit history | T-04, T-09, T-30 |
+| DEF-04 | Rakhat Zaure, review of the Kazakh text on the deployed site, 2026-12-06 | Three Kazakh strings were unnatural or not exact: #31 subjects intro ("ҚБТУ-да оқып біткен курстарым"), #49 gym ("Жаттығу залында жаттығамын" — repetition), #60 olympiad ("мектептік" = school; it was actually an inter-school olympiad) | Replaced with her wording: "ҚБТУ оқу орнында оқып бітірген пәндер" (her "КБТУ" written with Kazakh Қ as everywhere on the site), "Жаттығу залында дене бітімімді жаттықтырамын", "Мектепаралық математика пәнінен олимпиаданың жеңімпазы". The olympiad fact was confirmed by the author and corrected in ru/en and in the requirements as well. Rejected: #68 Racer — her "озып" (overtaking) changes the meaning (the player dodges cars) and she wrote the game name in Cyrillic; the reviewer had not seen the game | see commit history | T-04, T-09, T-30 |
 | DEF-03 | Visual review of the automated test screenshots, 2026-12-06 | In Russian the desktop navigation wrapped to two rows and the name in the header broke into two lines at 1024–1440 px; at 1024–1104 px the page also scrolled sideways | Navigation links slightly more compact and never wrap, wider header, compact menu below 1152 px; test T-24 now measures the header at six widths × three languages | `88e93ff` | T-24 |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
@@ -78,7 +79,6 @@ All test results are in [`tests.csv`](tests.csv) (30 tests, every acceptance cri
 
 ## Planned (not executed yet)
 
-- Usability test of the deployed site on a phone by another person (the Kazakh reviewer could not open it because of the Safe Browsing warning).
 - Running `test_suite.py` against the deployed HTTPS URL (from the author's computer; the AI workspace cannot reach the host).
 - Browser compatibility on the deployed site: Firefox, Edge, and Chrome (Android) / Safari (iOS) if available.
 - `http://` → `https://` redirect check on the deployed site.
