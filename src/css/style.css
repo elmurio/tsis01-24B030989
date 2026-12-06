@@ -86,7 +86,7 @@ a { color: var(--color-accent); }
 }
 
 .header-inner {
-  max-width: var(--max-width);
+  max-width: 82rem;
   margin: 0 auto;
   padding: 0 1.25rem;
   min-height: var(--header-height);
@@ -103,6 +103,7 @@ a { color: var(--color-accent); }
   text-decoration: none;
   font-weight: 700;
   margin-right: auto;
+  white-space: nowrap;
 }
 .brand-mark {
   display: inline-grid;
@@ -123,14 +124,15 @@ a { color: var(--color-accent); }
   gap: 1.25rem;
 }
 
-.site-nav ul { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.site-nav ul { display: flex; gap: 0.15rem; flex-wrap: nowrap; }
 .site-nav a {
   display: block;
-  padding: 0.4rem 0.6rem;
+  padding: 0.4rem 0.5rem;
+  white-space: nowrap;
   color: var(--color-text);
   text-decoration: none;
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
 }
 .site-nav a:hover { color: var(--color-accent); background: var(--color-surface); }
@@ -320,8 +322,8 @@ main { display: block; outline: none; }
   .contact-list { grid-template-columns: repeat(2, minmax(0, 22rem)); }
 }
 
-/* ---------- Mobile navigation (below 64rem the menu collapses) ---------- */
-@media (max-width: 63.99rem) {
+/* ---------- Mobile and tablet navigation (below 72rem = 1152 px the menu collapses; the Russian labels need ~1105 px in one row) ---------- */
+@media (max-width: 71.99rem) {
   .menu-button {
     display: inline-grid;
     place-items: center;

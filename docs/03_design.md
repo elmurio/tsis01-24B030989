@@ -52,8 +52,8 @@ src/
 
 ## Navigation
 
-- Desktop (≥ 1024 px): a sticky header with links to the sections and the KK / RU / EN buttons, always visible, so any section is one click away (NFR-02).
-- Tablet and mobile (< 1024 px; the seven links and three language buttons do not fit in one row below that width): the header shows the name and a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). The open menu lists the sections and the three language buttons; choosing a section closes the menu and scrolls to it (AC-13). `Esc` also closes it.
+- Desktop (≥ 1152 px): a sticky header with links to the sections and the KK / RU / EN buttons, always visible, so any section is one click away (NFR-02).
+- Tablet, small laptop and mobile (< 1152 px; the seven Russian labels and three language buttons need about 1105 px in one row — see DEF-03): the header shows the name and a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). The open menu lists the sections and the three language buttons; choosing a section closes the menu and scrolls to it (AC-13). `Esc` also closes it.
 - A "Skip to content" link is the first focusable element (AC-16). Links are real anchors (`#education`, …), so navigation also works without JavaScript.
 - The active language button has `aria-pressed="true"`.
 
