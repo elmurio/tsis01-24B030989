@@ -1,0 +1,45 @@
+%% Class / component diagram — structure of the static site (src/)
+classDiagram
+    direction LR
+    class IndexPage {
+        <<index.html>>
+        +header: nav, lang buttons, menu button
+        +main: 8 sections [data-section]
+        +footer
+        +data-i18n attributes on all texts
+    }
+    class Styles {
+        <<css/style.css>>
+        +CSS custom properties (colours, spacing)
+        +mobile-first layout, breakpoint 768px
+        +focus styles, prefers-reduced-motion
+    }
+    class App {
+        <<js/app.js>>
+        -SUPPORTED: kk, ru, en
+        -STORAGE_KEY: "lang"
+        +init()
+        +detectLanguage() string
+        +setLanguage(code)
+        +applyTranslations(dict)
+        +toggleMenu()
+        +revealOnScroll()
+    }
+    class Dictionary {
+        <<js/i18n/kk.js · ru.js · en.js>>
+        +meta.title
+        +meta.description
+        +nav.*
+        +sections.* texts
+    }
+    class BrowserStorage {
+        <<localStorage>>
+        +getItem("lang")
+        +setItem("lang", code)
+    }
+    IndexPage --> Styles : link rel=stylesheet
+    IndexPage --> App : script defer
+    IndexPage --> Dictionary : script defer (3 files)
+    App ..> Dictionary : reads window.I18N[code]
+    App ..> BrowserStorage : saves language choice
+    App ..> IndexPage : updates DOM, html lang, title

@@ -1,0 +1,32 @@
+%% Sequence diagram — visitor opens the site and switches language (FR-01, FR-02, FR-03, FR-12)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant H as InfinityFree (HTTPS)
+    participant A as app.js
+    participant D as i18n dictionaries (kk.js, ru.js, en.js)
+    participant S as localStorage
+
+    V->>B: Open https://murat-ahmullaev.ifree.page
+    B->>H: GET index.html, css, js
+    H-->>B: Static files (UTF-8)
+    B->>A: DOMContentLoaded → init()
+    A->>S: getItem("lang")
+    alt saved language exists
+        S-->>A: "kk" | "ru" | "en"
+    else no saved language
+        S-->>A: null
+        A->>B: navigator.languages
+        B-->>A: e.g. ["ru-RU","en"]
+        A->>A: pick kk / ru if preferred, else en
+    end
+    A->>D: get dictionary for language
+    D-->>A: { key: text, ... }
+    A->>B: fill every [data-i18n] element, set html lang attribute, page title, meta description, aria-pressed
+    V->>B: Click button [data-testid="lang-kk"]
+    B->>A: click event → setLanguage("kk")
+    A->>D: get dictionary "kk"
+    D-->>A: { key: text, ... }
+    A->>B: replace texts, html lang = kk, Kazakh page title
+    A->>S: setItem("lang", "kk")
+    Note over A,S: If localStorage throws (private mode),<br/>the switch still works, but the choice is just not remembered

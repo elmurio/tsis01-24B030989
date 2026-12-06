@@ -1,0 +1,16 @@
+%% Sitemap — one page (index.html) with eight anchored sections, available in kk / ru / en
+flowchart TD
+    root["index.html<br/>https://murat-ahmullaev.ifree.page"]
+    lang{{"Language switcher<br/>KK · RU · EN<br/>(header, every screen)"}}
+    root --- lang
+    root --> intro["intro<br/>Introduction"]
+    root --> education["education<br/>KBTU · programme · school"]
+    root --> subjects["subjects<br/>Completed subjects"]
+    root --> activities["activities<br/>Hobbies · achievements"]
+    root --> projects["projects<br/>Projects"]
+    root --> plans["plans<br/>Future plans"]
+    root --> contact["contact<br/>E-mail · GitHub"]
+    root --> privacy["privacy<br/>Privacy statement"]
+    projects -. "external, HTTPS" .-> pp2["github.com/elmurio/pp2"]
+    contact -. "external, HTTPS" .-> gh["github.com/elmurio"]
+    contact -. "mailto" .-> mail["m_ahmullaev@kbtu.kz"]
