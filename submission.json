@@ -13,5 +13,11 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "InfinityFree free plan places a JavaScript/cookie browser check in front of the site; real browsers pass it, but simple scripts and some link checkers may receive the check page instead of the site.",
+    "Browsers may show a cached copy of index.html for a short time after an update; a private tab shows the current version.",
+    "No screen-reader test was done (ARIA attributes checked by code and Lighthouse only); the automated test suite was run on the local build, not on the live URL.",
+    "Kazakh and Russian texts are applied by JavaScript; without JavaScript the English text is shown.",
+    "The Fedora web-hosting server project is unfinished and the PP2 games are described without a link to their code."
+  ]
 }
