@@ -3,6 +3,7 @@ Commit: v1.0 (full SHA: see the submission form, git rev-parse v1.0)
 Test credentials: not required (no login)
 Known limitations:
 - InfinityFree free plan places a JavaScript/cookie browser check in front of the site; real browsers pass it, but simple scripts and some link checkers may receive the check page instead of the site.
+- Browsers that use Google Safe Browsing (e.g. Safari on iPhone) may show a 'deceptive site' warning for the free InfinityFree subdomain; this is an automated false positive about the shared free domain, not caused by the site's code (no forms, no data collection, no third-party scripts). The warning can be skipped and the site then works normally.
 - Browsers may show a cached copy of index.html for a short time after an update; a private tab shows the current version.
 - No screen-reader test was done (ARIA attributes checked by code and Lighthouse only); the automated test suite was run on the local build, not on the live URL.
 - Kazakh and Russian texts are applied by JavaScript; without JavaScript the English text is shown.

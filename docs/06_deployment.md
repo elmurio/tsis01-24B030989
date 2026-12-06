@@ -47,6 +47,7 @@ Screenshots of the local build in all three languages at 375 and 1280 px: [`evid
 | Mobile menu on a phone | Manual by me (T-27 → DEF-01, T-28 → DEF-02, T-29) | FAIL → fixed → PASS |
 | Kazakh text on the live site | Rakhat Zaure, fluent Kazakh speaker (T-30) | 4 remarks → DEF-04 (3 accepted, 1 rejected) |
 | HTTP → HTTPS | Opened `http://murat-ahmullaev.ifree.page` in a browser (T-35) | PASS — the browser was redirected to `https://` |
+| Other browsers | Microsoft Edge (laptop) and Safari (iPhone), T-36, T-37 | Edge: everything works. Safari: works, but shows a Safe Browsing warning first (see limitations) |
 | Final upload | Incognito tab after the last upload: KK course names ("Есептеу 1") and the new privacy sentence are shown | PASS |
 | Lighthouse (mobile, Chrome DevTools, incognito, Lighthouse 13.5.0) | Run by me on the deployed URL | Performance 99, Accessibility 100, Best Practices 100, SEO 100 |
 | Automated test suite on the deployed URL | `test_suite.py` | Not run on the live site — the AI workspace has no network access to the host; the same files were tested locally (26 / 26 PASS) |
@@ -54,6 +55,7 @@ Screenshots of the local build in all three languages at 375 and 1280 px: [`evid
 ## Hosting limitations
 
 - **Browser check of InfinityFree:** the free plan puts a JavaScript/cookie check in front of the site (the Lighthouse report shows the final URL as `…/?i=2`). Real browsers pass it automatically; simple scripts, `curl` and some link checkers receive a check page instead of the site. This is why the automated suite could not be run against the live URL from the AI workspace.
+- **Browser safety warning:** on 6 December 2026 Safari on my iPhone showed a "deceptive site" warning (Google Safe Browsing) before opening the site; Chrome and Edge on my laptop opened it without a warning. The warning comes from an automated scanner that often flags free InfinityFree subdomains; the site has no forms, collects no data and loads no third-party scripts. After skipping the warning the site works normally. Only Google can remove such a listing (review request through Google Search Console); this was not done before the release.
 - **Caching:** after re-uploading a file, browsers kept the old copy (DEF-02). CSS and JS are now linked with `?v=N`; `index.html` itself can still be cached by a browser for a short time — opening the site in a private tab shows the current version.
 - **Manual deployment:** files are uploaded by hand through the File Manager (no Git-based deployment on the free plan), so every update needs a full re-upload of `src/`.
 - **Free subdomain:** no custom domain; the address depends on InfinityFree's `ifree.page` domain.

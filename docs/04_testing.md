@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All test results are in [`tests.csv`](tests.csv) (35 tests, every acceptance criterion AC-01 … AC-16 is covered at least once). Only tests that were really executed are listed. Tests that are still planned are listed at the end of this file and are added to `tests.csv` only after they are run.
+All test results are in [`tests.csv`](tests.csv) (37 tests, every acceptance criterion AC-01 … AC-16 is covered at least once). Only tests that were really executed are listed. Tests that are still planned are listed at the end of this file and are added to `tests.csv` only after they are run.
 
 ## Requirements traceability
 
@@ -27,6 +27,7 @@ All test results are in [`tests.csv`](tests.csv) (35 tests, every acceptance cri
 | — | error handling | T-19, T-20, T-21 | PASS |
 | — | NFR-01 responsive layout | T-12, T-24 | FAIL → fixed (DEF-03) → PASS |
 | — | deployed site | T-26 … T-29 | see AC-13 |
+| — | browser compatibility | T-26 (Chrome), T-36 (Edge), T-37 (Safari, iPhone) | PASS (Safari shows a Safe Browsing warning first — hosting limitation) |
 | — | forms | — | not applicable: the site has no forms by design (D-04); contact is a `mailto:` link checked in T-14 |
 
 ## Automated checks
@@ -84,4 +85,4 @@ All test results are in [`tests.csv`](tests.csv) (35 tests, every acceptance cri
 ## Not done before the release (remaining limitations)
 
 - Running `test_suite.py` against the deployed HTTPS URL (from the author's computer; the AI workspace cannot reach the host).
-- Browser compatibility on the deployed site: Firefox, Edge, and Chrome (Android) / Safari (iOS) if available.
+- Browser compatibility in Firefox and on Android (Chrome, Edge and iOS Safari were tested: T-26, T-36, T-37).
